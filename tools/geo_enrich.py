@@ -43,8 +43,8 @@ T = {
         "summary": "<strong>{name}</strong> é um passeio <strong>privado</strong> de tuk-tuk 100% elétrico em Lisboa, organizado pela LisbonTuk4U e guiado pela Susane, guia certificada. Dura <strong>{dur}</strong> e custa <strong>{price} por grupo</strong> (até 5 pessoas por tuk-tuk — o preço não é por pessoa).",
         "summary_stops": " O roteiro tem {n} paragens, incluindo {top}.",
         "summary_alc": " O roteiro é desenhado à medida: escolhe os bairros, miradouros e monumentos que quer ver.",
-        "summary_tail": " Inclui pick-up gratuito no hotel em Lisboa (ou encontro junto ao Hard Rock Café), comentários em português, inglês, espanhol, italiano e francês, e cancelamento gratuito até 48 horas antes.",
-        "facts": [("Duração", "{dur}"), ("Preço", "{price} por grupo (até 5 pessoas)"), ("Tipo", "Privado, só o seu grupo"), ("Veículo", "Tuk-tuk 100% elétrico"), ("Línguas", "PT · EN · ES · IT · FR"), ("Início", "Pick-up no hotel ou Hard Rock Café"), ("Cancelamento", "Grátis até 48h antes")],
+        "summary_tail": " Inclui pick-up gratuito no hotel em Lisboa (ou encontro junto ao Hard Rock Café), comentários em português, inglês, espanhol, italiano, francês e alemão, e cancelamento gratuito até 48 horas antes.",
+        "facts": [("Duração", "{dur}"), ("Preço", "{price} por grupo (até 5 pessoas)"), ("Tipo", "Privado, só o seu grupo"), ("Veículo", "Tuk-tuk 100% elétrico"), ("Línguas", "PT · EN · ES · IT · FR · DE"), ("Início", "Pick-up no hotel ou Hard Rock Café"), ("Cancelamento", "Grátis até 48h antes")],
         "faq_title": "Perguntas frequentes",
         "q_price": "Quanto custa o tour {name}?",
         "a_price": "Custa {price} por grupo, não por pessoa. Cada tuk-tuk leva até 5 pessoas. Para grupos de 6 a 10 pessoas são reservados 2 tuk-tuks e o preço duplica ({double}). O pagamento é feito online com cartão (Stripe), sem taxas escondidas.",
@@ -67,7 +67,7 @@ T = {
         "summary": "<strong>{name}</strong> is a <strong>private</strong> 100% electric tuk-tuk tour of Lisbon run by LisbonTuk4U and guided by Susane, a certified guide. It lasts <strong>{dur}</strong> and costs <strong>{price} per group</strong> (up to 5 people per tuk-tuk — the price is not per person).",
         "summary_stops": " The route has {n} stops, including {top}.",
         "summary_alc": " The route is tailor-made: you choose the neighbourhoods, viewpoints and monuments you want to see.",
-        "summary_tail": " It includes free hotel pick-up in Lisbon (or meet at the Hard Rock Café), commentary in English, Portuguese, Spanish, Italian and French, and free cancellation up to 48 hours before.",
+        "summary_tail": " It includes free hotel pick-up in Lisbon (or meet at the Hard Rock Café), commentary in English, Portuguese, Spanish, Italian, French and German, and free cancellation up to 48 hours before.",
         "facts": [("Duration", "{dur}"), ("Price", "{price} per group (up to 5 people)"), ("Type", "Private, your group only"), ("Vehicle", "100% electric tuk-tuk"), ("Languages", "EN · PT · ES · IT · FR"), ("Start", "Hotel pick-up or Hard Rock Café"), ("Cancellation", "Free up to 48h before")],
         "faq_title": "Frequently asked questions",
         "q_price": "How much does the {name} tour cost?",
@@ -91,7 +91,7 @@ T = {
         "summary": "<strong>{name}</strong> es un tour <strong>privado</strong> en tuk-tuk 100% eléctrico por Lisboa, organizado por LisbonTuk4U y guiado por Susane, guía certificada. Dura <strong>{dur}</strong> y cuesta <strong>{price} por grupo</strong> (hasta 5 personas por tuk-tuk — el precio no es por persona).",
         "summary_stops": " La ruta tiene {n} paradas, entre ellas {top}.",
         "summary_alc": " La ruta es a medida: tú eliges los barrios, miradores y monumentos que quieres ver.",
-        "summary_tail": " Incluye recogida gratuita en el hotel en Lisboa (o encuentro junto al Hard Rock Café), explicaciones en español, portugués, inglés, italiano y francés, y cancelación gratuita hasta 48 horas antes.",
+        "summary_tail": " Incluye recogida gratuita en el hotel en Lisboa (o encuentro junto al Hard Rock Café), explicaciones en español, portugués, inglés, italiano, francés y alemán, y cancelación gratuita hasta 48 horas antes.",
         "facts": [("Duración", "{dur}"), ("Precio", "{price} por grupo (hasta 5 personas)"), ("Tipo", "Privado, solo tu grupo"), ("Vehículo", "Tuk-tuk 100% eléctrico"), ("Idiomas", "ES · PT · EN · IT · FR"), ("Inicio", "Recogida en el hotel o Hard Rock Café"), ("Cancelación", "Gratis hasta 48h antes")],
         "faq_title": "Preguntas frecuentes",
         "q_price": "¿Cuánto cuesta el tour {name}?",
@@ -350,7 +350,7 @@ def enrich_home(lang):
     person_id = f"{BASE}/#susane"
     agency["employee"] = {"@id": person_id}
     agency["areaServed"] = {"@type": "City", "name": "Lisboa", "sameAs": "https://www.wikidata.org/wiki/Q597"}
-    agency["knowsLanguage"] = ["pt", "en", "es", "it", "fr"]
+    agency["knowsLanguage"] = ["pt", "en", "es", "it", "fr", "de"]
     agency["currenciesAccepted"] = "EUR"
     agency["paymentAccepted"] = "Credit card, Debit card"
     agency["slogan"] = "Discovering Lisbon's History"
@@ -362,7 +362,7 @@ def enrich_home(lang):
         "name": "Susane",
         "jobTitle": T[lang]["job"],
         "worksFor": {"@id": f"{BASE}/#agency"},
-        "knowsLanguage": ["pt", "en", "es", "it", "fr"],
+        "knowsLanguage": ["pt", "en", "es", "it", "fr", "de"],
         "knowsAbout": ["Lisbon history", "Alfama", "Belém", "Fado", "Portuguese gastronomy"],
         "image": f"{BASE}/assets/img/guia-susane-mobile.webp",
         "homeLocation": {"@type": "City", "name": "Lisboa"},

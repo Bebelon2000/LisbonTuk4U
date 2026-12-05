@@ -3568,6 +3568,73 @@ body.has-promo .hero-section { padding-top: 7.5rem; }
     outline: none;
     min-height: 48px;
 }
+/* Língua do tour (passo final): rádios nativos com aspeto das pills da
+   duração. Grelha de 3 colunas, também no desktop (coluna do formulário). */
+.booking-tour-lang { border: 0; margin: 0; padding: 0; min-width: 0; }
+.booking-tour-lang legend {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    padding: 0;
+    margin-bottom: 0.5rem;
+}
+.booking-tour-lang-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+.booking-checkout-form .booking-lang-pill {
+    position: relative;
+    display: block;
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+}
+.booking-checkout-form .booking-lang-pill input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.booking-lang-pill span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.5rem 0.35rem;
+    border: 1.5px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-bg-white);
+    font-family: var(--font-heading);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    text-align: center;
+    transition: var(--transition-fast);
+}
+@media (hover: hover) {
+    .booking-lang-pill:hover input:not(:checked) + span {
+        border-color: var(--color-primary-light);
+        color: var(--color-primary);
+        background: var(--color-bg-overlay);
+    }
+}
+.booking-lang-pill input:checked + span {
+    background: var(--color-primary);
+    color: #fff;
+    border-color: var(--color-primary);
+    box-shadow: 0 3px 10px rgba(28, 111, 176, 0.25);
+}
+.booking-lang-pill input:focus-visible + span {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
 .booking-pickup { display: grid; gap: 0.5rem; }
 .booking-pickup label { margin-bottom: 0; }
 .booking-optional { font-weight: 400; color: var(--color-text-light); font-size: 0.85em; }

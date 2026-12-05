@@ -30,6 +30,12 @@ const esc = (v?: string) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!
   );
 
+// Nome (em português) da língua do tour escolhida no site.
+const TOUR_LANG_NAMES: Record<string, string> = {
+  pt: "Português", en: "Inglês", es: "Espanhol",
+  it: "Italiano", fr: "Francês", de: "Alemão",
+};
+
 // Envia um e-mail à Susane a avisar de uma nova reserva paga.
 // Falhas aqui não devem derrubar o webhook (a reserva já foi gravada).
 async function sendBookingNotification(
@@ -44,6 +50,7 @@ async function sendBookingNotification(
   const html = `
     <h2>🛺 Nova reserva paga — LisbonTuk4U</h2>
     <p><strong>Tour:</strong> ${m.tourName ?? "-"}</p>
+    <p><strong>Língua do tour:</strong> ${TOUR_LANG_NAMES[m.tourLanguage] ?? "— (não indicada)"}</p>
     <p><strong>Data:</strong> ${m.date ?? "-"} às ${m.time ?? "-"}</p>
     <p><strong>Passageiros:</strong> ${m.passengers ?? "-"} (${m.tuks ?? "1"} tuk-tuk(s))</p>
     <p><strong>Valor pago:</strong> ${amount} ${(s.currency ?? "eur").toUpperCase()}</p>

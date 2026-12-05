@@ -26,7 +26,7 @@ Deno.serve(async (req: Request) => {
   try {
     if (!STRIPE_SECRET) throw new Error("STRIPE_SECRET_KEY não configurada.");
 
-    const { tourId, durationHours, passengers, date, time, customer, lang } =
+    const { tourId, durationHours, passengers, date, time, customer, lang, tourLanguage } =
       await req.json();
 
     if (!tourId || !date || !time || !passengers) {
@@ -36,6 +36,14 @@ Deno.serve(async (req: Request) => {
     // Língua do cliente (para o Checkout da Stripe e a página de confirmação).
     const LANGS = ["pt", "en", "es", "it", "fr"];
     const locale = LANGS.includes(String(lang)) ? String(lang) : "pt";
+
+    // Língua em que a Susane faz o tour (pode ser diferente da do site).
+    // Manter igual a TOUR_LANGUAGES em js/main.js. Browsers com o main.js
+    // antigo em cache não a enviam: assume-se a língua do site.
+    const TOUR_LANGS = ["pt", "en", "es", "it", "fr", "de"];
+    const tourLang = TOUR_LANGS.includes(String(tourLanguage))
+      ? String(tourLanguage)
+      : locale;
 
     const { amountCents, tourName, tuks } = computeAmountCents(
       String(tourId),
@@ -79,6 +87,7 @@ Deno.serve(async (req: Request) => {
       customerCountry: String(customer?.country ?? ""),
       // Local de recolha (opcional). A Stripe limita cada valor de metadata a 500 caracteres.
       pickup: String(customer?.pickup ?? "").slice(0, 250),
+      tourLanguage: tourLang,
     };
     for (const [k, v] of Object.entries(meta)) p.set(`metadata[${k}]`, v);
     // Cancelamento gratuito até 48h -> reembolsável; guardamos o método para o caso

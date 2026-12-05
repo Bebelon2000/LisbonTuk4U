@@ -11,7 +11,7 @@ const TOUR_INCLUDED = [
     'Pick-up e entrega no hotel',
     'Guia certificada',
     'Tuk-tuk 100% elétrico e privativo',
-    'Comentários em PT · EN · ES · IT · FR',
+    'Comentários em PT · EN · ES · IT · FR · DE',
     'Cancelamento grátis até 48h antes',
 ];
 
@@ -231,6 +231,7 @@ const I18N = {
         name: 'Nome', surname: 'Apelido', email: 'Email', phone: 'Telemóvel', country: 'País',
         namePh: 'Nome', surnamePh: 'Apelido', emailPh: 'email@exemplo.com', phonePh: '+351 9XX XXX XXX',
         selectCountry: 'Selecionar país', other: 'Outro',
+        tourLang: 'Língua do tour',
         pickup: 'Onde o vamos buscar?', optional: 'opcional', pickupOpts: { hotel: 'Hotel ou alojamento em Lisboa', cruise: 'Terminal de cruzeiros', hardrock: 'Hard Rock Café (Av. da Liberdade)', later: 'Combinar depois por WhatsApp' }, pickupDetailPh: 'Nome do hotel ou morada', pickupHint: 'Recolha grátis. A Susane confirma o ponto exato por WhatsApp.',
         countries: { PT: 'Portugal', BR: 'Brasil', US: 'Estados Unidos', GB: 'Reino Unido', FR: 'França', DE: 'Alemanha', ES: 'Espanha', IT: 'Itália', NL: 'Países Baixos' },
         terms: 'Concordo com os termos da reserva e a política de cancelamento gratuito até 48h antes.',
@@ -271,6 +272,7 @@ const I18N = {
         name: 'First name', surname: 'Last name', email: 'Email', phone: 'Mobile phone', country: 'Country',
         namePh: 'First name', surnamePh: 'Last name', emailPh: 'email@example.com', phonePh: '+1 555 000 0000',
         selectCountry: 'Select country', other: 'Other',
+        tourLang: 'Tour language',
         pickup: 'Where should we pick you up?', optional: 'optional', pickupOpts: { hotel: 'Hotel or accommodation in Lisbon', cruise: 'Cruise terminal', hardrock: 'Hard Rock Café (Av. da Liberdade)', later: 'Arrange later on WhatsApp' }, pickupDetailPh: 'Hotel name or address', pickupHint: 'Free pickup. Susane confirms the exact spot on WhatsApp.',
         countries: { PT: 'Portugal', BR: 'Brazil', US: 'United States', GB: 'United Kingdom', FR: 'France', DE: 'Germany', ES: 'Spain', IT: 'Italy', NL: 'Netherlands' },
         terms: 'I agree to the booking terms and the free-cancellation policy (up to 48h before).',
@@ -311,6 +313,7 @@ const I18N = {
         name: 'Nombre', surname: 'Apellido', email: 'Email', phone: 'Móvil', country: 'País',
         namePh: 'Nombre', surnamePh: 'Apellido', emailPh: 'email@ejemplo.com', phonePh: '+34 6XX XXX XXX',
         selectCountry: 'Seleccionar país', other: 'Otro',
+        tourLang: 'Idioma del tour',
         pickup: '¿Dónde te recogemos?', optional: 'opcional', pickupOpts: { hotel: 'Hotel o alojamiento en Lisboa', cruise: 'Terminal de cruceros', hardrock: 'Hard Rock Café (Av. da Liberdade)', later: 'Acordar después por WhatsApp' }, pickupDetailPh: 'Nombre del hotel o dirección', pickupHint: 'Recogida gratuita. Susane confirma el punto exacto por WhatsApp.',
         countries: { PT: 'Portugal', BR: 'Brasil', US: 'Estados Unidos', GB: 'Reino Unido', FR: 'Francia', DE: 'Alemania', ES: 'España', IT: 'Italia', NL: 'Países Bajos' },
         terms: 'Acepto las condiciones de la reserva y la política de cancelación gratuita hasta 48h antes.',
@@ -351,6 +354,7 @@ const I18N = {
         name: 'Nome', surname: 'Cognome', email: 'Email', phone: 'Cellulare', country: 'Paese',
         namePh: 'Nome', surnamePh: 'Cognome', emailPh: 'email@esempio.com', phonePh: '+39 3XX XXX XXXX',
         selectCountry: 'Seleziona il paese', other: 'Altro',
+        tourLang: 'Lingua del tour',
         pickup: 'Dove ti veniamo a prendere?', optional: 'facoltativo', pickupOpts: { hotel: 'Hotel o alloggio a Lisbona', cruise: 'Terminal crociere', hardrock: 'Hard Rock Café (Av. da Liberdade)', later: 'Da concordare su WhatsApp' }, pickupDetailPh: 'Nome dell’hotel o indirizzo', pickupHint: 'Ritiro gratuito. Susane conferma il punto esatto su WhatsApp.',
         countries: { PT: 'Portogallo', BR: 'Brasile', US: 'Stati Uniti', GB: 'Regno Unito', FR: 'Francia', DE: 'Germania', ES: 'Spagna', IT: 'Italia', NL: 'Paesi Bassi' },
         terms: 'Accetto i termini della prenotazione e la politica di cancellazione gratuita fino a 48h prima.',
@@ -391,6 +395,7 @@ const I18N = {
         name: 'Prénom', surname: 'Nom', email: 'Email', phone: 'Portable', country: 'Pays',
         namePh: 'Prénom', surnamePh: 'Nom', emailPh: 'email@exemple.com', phonePh: '+33 6 XX XX XX XX',
         selectCountry: 'Sélectionner le pays', other: 'Autre',
+        tourLang: 'Langue du tour',
         pickup: 'Où venons-nous vous chercher ?', optional: 'facultatif', pickupOpts: { hotel: 'Hôtel ou logement à Lisbonne', cruise: 'Terminal de croisière', hardrock: 'Hard Rock Café (Av. da Liberdade)', later: 'À convenir sur WhatsApp' }, pickupDetailPh: 'Nom de l’hôtel ou adresse', pickupHint: 'Prise en charge gratuite. Susane confirme le point exact sur WhatsApp.',
         countries: { PT: 'Portugal', BR: 'Brésil', US: 'États-Unis', GB: 'Royaume-Uni', FR: 'France', DE: 'Allemagne', ES: 'Espagne', IT: 'Italie', NL: 'Pays-Bas' },
         terms: 'J\'accepte les conditions de réservation et la politique d\'annulation gratuite jusqu\'à 48h avant.',
@@ -417,6 +422,16 @@ const I18N = {
 
 const SITE_LANG = (document.documentElement.getAttribute('lang') || 'pt').slice(0, 2).toLowerCase();
 const T = I18N[SITE_LANG] || I18N.pt;
+
+// Línguas em que a Susane guia o tour, cada uma escrita na própria língua.
+// Pode ser diferente da língua do site (ex.: site em inglês, tour em alemão).
+// Manter igual a TOUR_LANGS em supabase/functions/create-checkout-session.
+const TOUR_LANGUAGES = [
+    ['en', 'English'], ['pt', 'Português'], ['es', 'Español'],
+    ['it', 'Italiano'], ['fr', 'Français'], ['de', 'Deutsch'],
+];
+// Só aparece com o interruptor ligado em js/payments-config.js (tourLanguage).
+const tourLangEnabled = () => !!(window.LISBONTUK_PAYMENTS && window.LISBONTUK_PAYMENTS.tourLanguage);
 
 // Mantidos por compatibilidade com código antigo
 const MONTH_NAMES_PT = T.months;
@@ -1090,6 +1105,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const checkoutHidden = !state.selectedTime;
             // Quem vem da página do terminal de cruzeiros já tem a recolha pré-escolhida
             const defaultPickup = /cruise-port/.test(location.pathname) ? 'cruise' : 'hotel';
+            // Língua do tour: a escolhida antes (sobrevive a re-renders) ou a do site
+            const tourLang = state.tourLang
+                || (TOUR_LANGUAGES.some(([c]) => c === SITE_LANG) ? SITE_LANG : 'en');
             html += `
             <div class="booking-step ${checkoutHidden ? 'disabled' : ''}" id="booking-step-checkout" style="display:none;">
                 <div class="booking-step-header">
@@ -1100,6 +1118,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <div class="booking-checkout-grid">
                     <form class="booking-checkout-form" id="booking-checkout-form" novalidate>
+                        ${tourLangEnabled() ? `<fieldset class="booking-tour-lang">
+                            <legend>${T.tourLang}</legend>
+                            <div class="booking-tour-lang-options">
+                                ${TOUR_LANGUAGES.map(([code, label]) => `<label class="booking-lang-pill"><input type="radio" name="bk-tour-lang" value="${code}"${code === tourLang ? ' checked' : ''}><span lang="${code}">${label}</span></label>`).join('')}
+                            </div>
+                        </fieldset>` : ''}
                         <div class="booking-checkout-row">
                             <div>
                                 <label>${T.name} <span class="required">*</span></label>
@@ -1359,6 +1383,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const form = overlayBody.querySelector('#booking-checkout-form');
             // Local de recolha: o campo de texto só aparece para "hotel"
             const pickupSel = overlayBody.querySelector('#bk-pickup');
+            // Língua do tour: guardar no estado para não se perder se o passo voltar a ser desenhado
+            overlayBody.querySelectorAll('input[name="bk-tour-lang"]').forEach(r => {
+                r.addEventListener('change', () => { if (r.checked) state.tourLang = r.value; });
+            });
+            const tourLangValue = () => {
+                const r = overlayBody.querySelector('input[name="bk-tour-lang"]:checked');
+                return r ? r.value : SITE_LANG;
+            };
             const pickupDetail = overlayBody.querySelector('#bk-pickup-detail');
             if (pickupSel && pickupDetail) {
                 pickupSel.addEventListener('change', () => { pickupDetail.hidden = pickupSel.value !== 'hotel'; });
@@ -1412,6 +1444,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                     date: state.selectedDate,
                                     time: state.selectedTime,
                                     customer,
+                                    tourLanguage: tourLangEnabled() ? tourLangValue() : undefined, // língua em que a Susane faz o tour
                                     lang: SITE_LANG, // Stripe Checkout + página de confirmação na língua certa
                                 }),
                             });
@@ -1443,6 +1476,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <strong>Tour:</strong> ${tour.name}<br>
                             <strong>${T.chooseDate.split(' ').pop()}:</strong> ${formatDatePT(state.selectedDate)} · ${state.selectedTime}<br>
                             <strong>${T.passengers}:</strong> ${state.passengers}<br>
+                            ${tourLangEnabled() ? `<strong>${T.tourLang}:</strong> ${(TOUR_LANGUAGES.find(([c]) => c === tourLangValue()) || [, ''])[1]}<br>` : ''}
                             <strong>Total:</strong> €${totalPrice}<br>
                             <strong>${T.name}:</strong> ${customer.name}
                         `;
@@ -1465,6 +1499,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 calendarMonth: new Date().getMonth(),
                 calendarYear: new Date().getFullYear(),
                 busyByDate: {},
+                tourLang: null,
             };
 
             overlayTitle.textContent = tour.name;

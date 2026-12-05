@@ -37,7 +37,7 @@ C = {
         "sub": "Desça do navio e a Susane está à sua espera",
         "summary_title": "Em resumo",
         "summary": "A LisbonTuk4U recolhe passageiros de cruzeiro <strong>no terminal de cruzeiros de Lisboa, sem custo</strong>, para um tour <strong>privado</strong> de tuk-tuk 100% elétrico com a Susane, guia certificada. Os tours vão de <strong>1h30 a 5 horas</strong> e custam <strong>de €120 a €360 por grupo</strong> (até 5 pessoas por tuk-tuk, não por pessoa). O roteiro é planeado à volta da hora a que tem de estar a bordo e termina de volta ao terminal.",
-        "facts": [("Recolha", "Terminal de cruzeiros, grátis"), ("Duração", "1h30 a 5h, à medida da escala"), ("Preço", "€120–€360 por grupo"), ("Grupo", "Até 5 pessoas por tuk-tuk"), ("Línguas", "PT · EN · ES · IT · FR"), ("Cancelamento", "Grátis até 48h antes")],
+        "facts": [("Recolha", "Terminal de cruzeiros, grátis"), ("Duração", "1h30 a 5h, à medida da escala"), ("Preço", "€120–€360 por grupo"), ("Grupo", "Até 5 pessoas por tuk-tuk"), ("Línguas", "PT · EN · ES · IT · FR · DE"), ("Cancelamento", "Grátis até 48h antes")],
         "why_title": "Porque é que funciona numa escala",
         "why": [
             ("Sem perder tempo", "O terminal fica ao lado de Alfama: em minutos está no bairro mais antigo de Lisboa, sem filas de táxi nem transportes."),

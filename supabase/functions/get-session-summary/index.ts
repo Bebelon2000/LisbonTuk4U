@@ -42,6 +42,7 @@ Deno.serve(async (req: Request) => {
       currency: s.currency ?? "eur",
       tourId: m.tourId ?? null,
       tourName: m.tourName ?? null,
+      tourLanguage: m.tourLanguage ?? null,
       paid: s.payment_status === "paid",
     }, 200);
   } catch (e) {
