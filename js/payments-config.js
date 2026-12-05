@@ -17,11 +17,11 @@
  */
 window.LISBONTUK_PAYMENTS = {
   enabled: true,
-  // Seletor "Língua do tour" no último passo da reserva. Ligar (true) só
-  // depois de publicar create-checkout-session, stripe-webhook e
-  // get-session-summary com suporte a tourLanguage: antes disso a escolha
-  // do cliente não chega à Susane. Ao ligar, subir o ?v= deste ficheiro.
-  tourLanguage: false,
+  // Seletor "Língua do tour" no último passo da reserva. Precisa de
+  // create-checkout-session, stripe-webhook e get-session-summary com
+  // suporte a tourLanguage (publicadas a 2026-12-05). Se o mudar, subir
+  // o ?v= deste ficheiro em todas as páginas.
+  tourLanguage: true,
   supabaseUrl: "https://pvgwxnvcuhfregfjhgnk.supabase.co",
   anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB2Z3d4bnZjdWhmcmVnZmpoZ25rIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE0NTE1ODgsImV4cCI6MjA5NzAyNzU4OH0.UdWEMRFxe6cUEOAqbPR7WHR8rsnkQ5IByv1d7TOM0MA",
 };
