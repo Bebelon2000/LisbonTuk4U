@@ -12,9 +12,18 @@
     RewriteCond %{HTTP_HOST} ^www\.lisbontuk4u\.com$ [NC]
     RewriteRule ^(.*)$ https://lisbontuk4u.com/$1 [R=301,L]
 
-    # 0.1 Scripts internos: tools/ esta no git (o deploy copia o repo todo
-    #     para o public_html), mas nao e para o publico -> 403.
-    RewriteRule ^tools(/|$) - [F,L]
+    # 0.1 Ficheiros internos -> 403. O deploy copia o repositorio inteiro para
+    #     o public_html, mas so as paginas, os assets e o SEO (llms.txt,
+    #     robots.txt, sitemap.xml) sao para o publico. Fica bloqueado:
+    #     scripts (tools/), backend (supabase/), planos e notas (docs/, *.md,
+    #     itinerarios.txt), configuracao (vercel.json) e tudo o que comeca
+    #     por ponto (.git, .gitignore, .agents/), exceto o .well-known
+    #     (usado pela renovacao do certificado SSL).
+    RewriteRule ^(tools|docs|supabase)(/|$) - [F,L]
+    RewriteRule \.md$ - [F,L,NC]
+    RewriteRule ^(itinerarios\.txt|vercel\.json)$ - [F,L]
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteRule (^|/)\. - [F,L]
 
     # Redirect trailing slashes for subfolders if needed
     RewriteCond %{REQUEST_FILENAME} -d
