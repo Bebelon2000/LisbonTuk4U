@@ -1,6 +1,8 @@
-# Exclude raw image assets and scripts
+# Exclude raw image assets
 original_photos/
-tools/
+# Os scripts de tools/ estao no git (geram partes do site); so os JSON de
+# URLs de fotos ficam de fora. O .htaccess bloqueia /tools/ no site publico.
+tools/*.json
 
 # OS files
 .DS_Store
