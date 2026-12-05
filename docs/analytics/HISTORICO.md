@@ -105,3 +105,4 @@ Investigado na consola do Google Cloud (projeto `project-fb692604-b668-478d-b47`
 **Se depois do upgrade continuar a falhar:** a hipótese seguinte é a chave do segredo `GOOGLE_MAPS_API_KEY` não ser nenhuma das 4 do projeto (p. ex. de um projeto apagado). Nesse caso, substituir o segredo por uma das chaves válidas.
 
 | 2026-10-29 | Estudo da campanha: 30 dias = €293 / 4 conv / CPA €73 / ROAS 2,76×; Nichos CPA €44 vs Core €102; "Contacto" ainda 0 de 3 campanhas; pagamento resolvido | Ver `2026-10-29.md` |
+| 2026-12-05 | Balanço 23/07–04/12: €1.302, 8 reservas pagas (€1.620), CPA €163 (IC €83–321), ROAS 1,24× só online; +56 contactos por medir. CPC de novembro +55% (inverno). Core ≈ Nichos: realocação retirada. Cobrança automática de 01/12 falhou | Ver `2026-12-05.md` |
