@@ -248,7 +248,7 @@ const I18N = {
         successWa: 'Confirmar via WhatsApp',
         payError: 'Não foi possível iniciar o pagamento.',
         tryAgain: 'Tente novamente ou fale connosco pelo WhatsApp.',
-        ppLine: (a, b) => `€${a} a dois · €${b} a cinco`, ppTwo: (a) => `€${a} a dois`, ppNote: (p) => `= €${p} por pessoa`, pickTourTitle: 'Escolha o seu passeio', from: 'Desde', perGroup: 'por grupo', bestSeller: 'Mais vendido',
+        ppLine: (a, b) => `€${a} a dois · €${b} a cinco`, ppTwo: (a) => `€${a} a dois`, ppNote: (p) => `= €${p} por pessoa`, pickTourTitle: 'Escolha o seu passeio', from: 'Desde', perGroup: 'por grupo', hours: (n) => `${n} horas`, bestSeller: 'Mais vendido',
         contactMessageLabel: 'Mensagem (opcional)', contactMessagePh: 'Conte-nos um pouco sobre o passeio que procura...',
         contactSending: 'A enviar...', contactSuccessTitle: 'Mensagem enviada!',
         contactSuccessMsg: 'Obrigado! A Susane vai responder brevemente para o seu e-mail.',
@@ -289,7 +289,7 @@ const I18N = {
         successWa: 'Confirm via WhatsApp',
         payError: 'We could not start the payment.',
         tryAgain: 'Please try again or contact us on WhatsApp.',
-        ppLine: (a, b) => `€${a} for two · €${b} for five`, ppTwo: (a) => `€${a} for two`, ppNote: (p) => `= €${p} per person`, pickTourTitle: 'Choose your tour', from: 'From', perGroup: 'per group', bestSeller: 'Best seller',
+        ppLine: (a, b) => `€${a} for two · €${b} for five`, ppTwo: (a) => `€${a} for two`, ppNote: (p) => `= €${p} per person`, pickTourTitle: 'Choose your tour', from: 'From', perGroup: 'per group', hours: (n) => `${n} hours`, bestSeller: 'Best seller',
         contactMessageLabel: 'Message (optional)', contactMessagePh: 'Tell us a bit about the tour you\'re looking for...',
         contactSending: 'Sending...', contactSuccessTitle: 'Message sent!',
         contactSuccessMsg: 'Thank you! Susane will reply to your email shortly.',
@@ -330,7 +330,7 @@ const I18N = {
         successWa: 'Confirmar por WhatsApp',
         payError: 'No se pudo iniciar el pago.',
         tryAgain: 'Inténtalo de nuevo o escríbenos por WhatsApp.',
-        ppLine: (a, b) => `€${a} entre dos · €${b} entre cinco`, ppTwo: (a) => `€${a} entre dos`, ppNote: (p) => `= €${p} por persona`, pickTourTitle: 'Elige tu tour', from: 'Desde', perGroup: 'por grupo', bestSeller: 'Más vendido',
+        ppLine: (a, b) => `€${a} entre dos · €${b} entre cinco`, ppTwo: (a) => `€${a} entre dos`, ppNote: (p) => `= €${p} por persona`, pickTourTitle: 'Elige tu tour', from: 'Desde', perGroup: 'por grupo', hours: (n) => `${n} horas`, bestSeller: 'Más vendido',
         contactMessageLabel: 'Mensaje (opcional)', contactMessagePh: 'Cuéntanos un poco sobre el tour que buscas...',
         contactSending: 'Enviando...', contactSuccessTitle: '¡Mensaje enviado!',
         contactSuccessMsg: '¡Gracias! Susane responderá a tu email en breve.',
@@ -371,7 +371,7 @@ const I18N = {
         successWa: 'Conferma via WhatsApp',
         payError: 'Impossibile avviare il pagamento.',
         tryAgain: 'Riprova o scrivici su WhatsApp.',
-        ppLine: (a, b) => `€${a} in due · €${b} in cinque`, ppTwo: (a) => `€${a} in due`, ppNote: (p) => `= €${p} a persona`, pickTourTitle: 'Scegli il tuo tour', from: 'Da', perGroup: 'a gruppo', bestSeller: 'Più venduto',
+        ppLine: (a, b) => `€${a} in due · €${b} in cinque`, ppTwo: (a) => `€${a} in due`, ppNote: (p) => `= €${p} a persona`, pickTourTitle: 'Scegli il tuo tour', from: 'Da', perGroup: 'a gruppo', hours: (n) => `${n} ore`, bestSeller: 'Più venduto',
         contactMessageLabel: 'Messaggio (facoltativo)', contactMessagePh: 'Raccontaci un po\' del tour che stai cercando...',
         contactSending: 'Invio in corso...', contactSuccessTitle: 'Messaggio inviato!',
         contactSuccessMsg: 'Grazie! Susane risponderà alla tua email a breve.',
@@ -412,7 +412,7 @@ const I18N = {
         successWa: 'Confirmer via WhatsApp',
         payError: 'Impossible de démarrer le paiement.',
         tryAgain: 'Réessayez ou contactez-nous sur WhatsApp.',
-        ppLine: (a, b) => `€${a} à deux · €${b} à cinq`, ppTwo: (a) => `€${a} à deux`, ppNote: (p) => `= €${p} par personne`, pickTourTitle: 'Choisissez votre balade', from: 'Dès', perGroup: 'par groupe', bestSeller: 'Best-seller',
+        ppLine: (a, b) => `€${a} à deux · €${b} à cinq`, ppTwo: (a) => `€${a} à deux`, ppNote: (p) => `= €${p} par personne`, pickTourTitle: 'Choisissez votre balade', from: 'Dès', perGroup: 'par groupe', hours: (n) => `${n} heures`, bestSeller: 'Best-seller',
         contactMessageLabel: 'Message (facultatif)', contactMessagePh: 'Parlez-nous un peu de la balade que vous recherchez...',
         contactSending: 'Envoi...', contactSuccessTitle: 'Message envoyé !',
         contactSuccessMsg: 'Merci ! Susane répondra à votre email sous peu.',
@@ -422,6 +422,21 @@ const I18N = {
 
 const SITE_LANG = (document.documentElement.getAttribute('lang') || 'pt').slice(0, 2).toLowerCase();
 const T = I18N[SITE_LANG] || I18N.pt;
+
+// Nomes dos tours nas outras línguas (os títulos das páginas traduzidas). O PT é TOUR_DATA.name,
+// que continua a ser o item_name enviado ao GA4 (relatórios iguais em todas as línguas).
+const TOUR_NAMES_I18N = {
+    en: { 'a-la-carte': 'Lisbon à la Carte', 'lisboa-autentica': 'Authentic Lisbon', 'centro-historico': 'Historic Centre', miradouros: 'Lisbon Viewpoints', 'full-lisboa': 'Full Lisbon' },
+    es: { 'a-la-carte': 'Lisboa a la Carta', 'lisboa-autentica': 'Lisboa Auténtica', miradouros: 'Miradores de Lisboa' },
+    it: { 'a-la-carte': 'Lisbona à la Carte', 'lisboa-autentica': 'Lisbona Autentica', 'centro-historico': 'Centro Storico', miradouros: 'Belvedere di Lisbona', 'full-lisboa': 'Full Lisbona' },
+    fr: { 'a-la-carte': 'Lisbonne à la Carte', 'lisboa-autentica': 'Lisbonne Authentique', 'centro-historico': 'Centre Historique', miradouros: 'Belvédères de Lisbonne', 'full-lisboa': 'Full Lisbonne' },
+};
+const tourName = (id) => (TOUR_NAMES_I18N[SITE_LANG] || {})[id] || (TOUR_DATA[id] ? TOUR_DATA[id].name : id);
+// 1.5 → "1h30", 2 → "2h"
+const fmtHoursShort = (h) => (h % 1 ? `${Math.floor(h)}h${String(Math.round((h % 1) * 60)).padStart(2, '0')}` : `${h}h`);
+// Duração por extenso na língua da página ("2 hours", "2 ore"); à la carte e 1h30 ficam como estão.
+const tourDurationLabel = (tour) => (tour.isALaCarte || !tour.durationHours) ? tour.duration
+    : (tour.durationHours % 1 ? fmtHoursShort(tour.durationHours) : T.hours(tour.durationHours));
 
 // Línguas em que a Susane guia o tour, cada uma escrita na própria língua.
 // Pode ser diferente da língua do site (ex.: site em inglês, tour em alemão).
@@ -812,10 +827,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     <img class="quick-picker-item-img" src="${tour.img}" alt="" loading="lazy">
                     <div class="quick-picker-item-body">
                         <div class="quick-picker-item-name">
-                            ${tour.name}
+                            ${tourName(id)}
                             ${isBestSeller ? `<span class="quick-picker-badge">★ ${T.bestSeller}</span>` : ''}
                         </div>
-                        <div class="quick-picker-item-meta">${tour.duration}</div>
+                        <div class="quick-picker-item-meta">${tourDurationLabel(tour)}</div>
                     </div>
                     <div class="quick-picker-item-price">${priceLabel(tour)}<span class="quick-picker-item-pp">${T.ppTwo(Math.round((tour.isALaCarte ? tour.durationOptions[0].price : tour.basePrice) / 2))}</span></div>
                 </button>`;
@@ -1015,7 +1030,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Link de WhatsApp pré-preenchido para quem hesita no pagamento por
             // cartão (recupera desistências — foi assim que clientes reservaram).
             const waMsg = encodeURIComponent(T.waMsg(
-                tour.name,
+                tourName(state.tourId),
                 state.selectedDate ? formatDatePT(state.selectedDate) : '—',
                 state.selectedTime || '—',
                 state.passengers,
@@ -1208,12 +1223,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                     </form>
                     <div class="booking-tour-summary">
-                        <img class="booking-summary-img" src="${tour.img}" alt="${tour.name}">
+                        <img class="booking-summary-img" src="${tour.img}" alt="${tourName(state.tourId)}">
                         <div class="booking-summary-body">
-                            <div class="booking-summary-name">${tour.name}</div>
+                            <div class="booking-summary-name">${tourName(state.tourId)}</div>
                             <div class="booking-summary-detail">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                                ${currentDurationHours ? currentDurationHours + 'h' : tour.duration}
+                                ${currentDurationHours ? fmtHoursShort(currentDurationHours) : tour.duration}
                             </div>
                             ${state.selectedDate ? `<div class="booking-summary-detail">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -1505,7 +1520,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         const success = document.getElementById('booking-success');
                         success.classList.remove('hidden');
                         document.getElementById('booking-success-details').innerHTML = `
-                            <strong>Tour:</strong> ${tour.name}<br>
+                            <strong>Tour:</strong> ${tourName(state.tourId)}<br>
                             <strong>${T.chooseDate.split(' ').pop()}:</strong> ${formatDatePT(state.selectedDate)} · ${state.selectedTime}<br>
                             <strong>${T.passengers}:</strong> ${state.passengers}<br>
                             ${tourLangEnabled() ? `<strong>${T.tourLang}:</strong> ${(TOUR_LANGUAGES.find(([c]) => c === tourLangValue()) || [, ''])[1]}<br>` : ''}
@@ -1536,7 +1551,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 form: {},
             };
 
-            overlayTitle.textContent = tour.name;
+            overlayTitle.textContent = tourName(tourId);
             overlayBody.innerHTML = ''; // não herdar o formulário de um overlay anterior
             renderSteps();
             overlay.classList.add('open');
