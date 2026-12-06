@@ -4352,7 +4352,8 @@ body.lightbox-open { overflow: hidden; }
 /* Grelha de cartões reais */
 .gr-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    /* minmax(0, …): o nome comprido corta com reticências em vez de alargar a página */
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.1rem;
     margin-top: 1.75rem;
 }
@@ -4423,7 +4424,7 @@ body.lightbox-open { overflow: hidden; }
     .gr-summary { flex-direction: row; justify-content: center; gap: 1.6rem; }
 }
 @media (min-width: 768px) {
-    .gr-grid { grid-template-columns: repeat(3, 1fr); }
+    .gr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 
