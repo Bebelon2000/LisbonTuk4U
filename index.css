@@ -1754,6 +1754,7 @@ select:disabled {
     color: rgba(255, 255, 255, 0.6);
 }
 
+.footer-column h2,
 .footer-column h3 {
     color: var(--color-bg-white);
     font-size: 1.15rem;
@@ -1764,6 +1765,7 @@ select:disabled {
     font-family: var(--font-heading);
 }
 
+.footer-column h2::after,
 .footer-column h3::after {
     content: '';
     position: absolute;
@@ -3988,6 +3990,7 @@ body.has-promo .hero-section { padding-top: 7.5rem; }
     background: var(--color-pink-soft);
     color: var(--color-accent);
 }
+.usp-text h2,
 .usp-text h3 {
     font-size: 0.92rem;
     font-weight: 700;
