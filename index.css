@@ -3292,6 +3292,9 @@ body.has-promo .hero-section { padding-top: 7.5rem; }
 /* Steps */
 .booking-step {
     margin-bottom: 2rem;
+    /* scrollIntoView({block:'start'}) deixava o título do passo debaixo do
+       cabeçalho sticky do overlay (~72px): 88px = cabeçalho + 16px de folga. */
+    scroll-margin-top: 88px;
     opacity: 1;
     transition: opacity 0.3s ease;
 }
