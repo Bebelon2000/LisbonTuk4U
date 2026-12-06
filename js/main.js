@@ -1499,10 +1499,12 @@ document.addEventListener('DOMContentLoaded', () => {
                                     lang: SITE_LANG, // Stripe Checkout + página de confirmação na língua certa
                                 }),
                             });
-                            const data = await res.json();
+                            const data = await res.json().catch(() => null); // 502/504 vêm em HTML
                             if (data && data.url) { window.location.href = data.url; return; }
-                            throw new Error((data && data.error) || T.payError);
+                            throw new Error((data && data.error) || `HTTP ${res.status}`);
                         } catch (err) {
+                            // O texto do servidor é técnico e em PT: fica na consola; o cliente vê a mensagem traduzida.
+                            console.warn('create-checkout-session:', err && err.message);
                             submitText.classList.remove('hidden');
                             submitLoading.classList.add('hidden');
                             submitBtn.disabled = false;
@@ -1513,7 +1515,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 errBox.className = 'booking-error-note';
                                 submitBtn.parentNode.insertBefore(errBox, submitBtn.nextSibling);
                             }
-                            errBox.textContent = '⚠️ ' + err.message + ' ' + T.tryAgain;
+                            errBox.textContent = '⚠️ ' + T.payError + ' ' + T.tryAgain;
                             return;
                         }
                     }
