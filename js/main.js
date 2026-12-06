@@ -664,6 +664,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (promoClose) {
             promoClose.addEventListener('click', () => {
                 promoBanner.classList.add('hidden');
+                setPromoVar('0px'); // o header sobe ao topo (antes ficava a 40px até ao 1.º scroll)
                 document.body.classList.add('promo-dismissed');
                 sessionStorage.setItem('promoDismissed', 'true');
             });
