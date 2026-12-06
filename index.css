@@ -2973,7 +2973,7 @@ body.has-promo .hero-section { padding-top: 7.5rem; }
 /* ── Language Dropdown (EcoTukTuk style) ───────────────── */
 .lang-dropdown {
     position: relative;
-    display: none; /* shown at 1024px+ */
+    display: none; /* no desktop, só nas páginas sem .lang-selector-desktop (ver media 1024px) */
 }
 .lang-dropdown-trigger {
     display: inline-flex;
@@ -3854,6 +3854,8 @@ body.has-promo .hero-section { padding-top: 7.5rem; }
     .desktop-nav { display: flex; }
     .lang-dropdown { display: none; }
     .lang-selector-desktop { display: flex; }
+    /* Tours, blog e galeria não têm .lang-selector-desktop: mostram o dropdown */
+    .header-container:not(:has(.lang-selector-desktop)) .lang-dropdown { display: block; }
     .nav-links {
         display: flex;
         list-style: none;

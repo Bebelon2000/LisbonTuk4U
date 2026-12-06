@@ -265,6 +265,8 @@ def build(lang):
     fonts = "\n    ".join(re.findall(r'<link rel="preload" href="/assets/fonts/[^>]+>', src))
     css = "\n    ".join(re.findall(r'<link rel="stylesheet" href="[^"]*(?:index|tour-detail)\.css[^"]*">', src))
     body_top = src[src.index("<body>"): src.index('<nav class="td-breadcrumb"')]
+    # O cabeçalho e o menu vêm da página de Belém: os links de língua têm de apontar para esta página.
+    body_top = re.sub(r'(<a href="(?:[^"]*/)?)belem\.html(" class="lang-(?:dropdown|grid)-item)', rf"\g<1>{SLUG}.html\g<2>", body_top)
     footer_on = src[src.index('<footer class="site-footer">'): src.index('<div class="td-mobile-cta"')]
     tail = src[src.index('<div class="booking-overlay"'):]
 
