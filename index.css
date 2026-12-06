@@ -551,6 +551,7 @@ img {
     background-color: rgba(255, 255, 255, 0.82);
     color: var(--color-primary);
     padding: 0.5rem 0.8rem;
+    min-height: 44px; /* é um link (#passeios): alvo de toque */
     border-radius: 12px;
     font-family: var(--font-heading);
     font-weight: 800;
@@ -1780,11 +1781,14 @@ select:disabled {
     gap: 0.75rem;
 }
 
+.footer-links { gap: 0.25rem; } /* 44px de link + 4px = o mesmo passo de 48px de antes */
 .footer-links a {
     color: rgba(255, 255, 255, 0.7);
     transition: var(--transition-fast);
-    display: inline-block;
-    padding: 0.4rem 0; /* alvo de toque ~36px em vez de 19px */
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px; /* alvo de toque; antes 36px */
+    min-width: 44px;  /* "Belém", "Início": a área cresce para a direita, o texto fica igual */
 }
 .footer-contacts .contact-link {
     display: inline-flex;
@@ -2129,7 +2133,7 @@ select:disabled {
     font-family: var(--font-heading);
     font-size: 0.85rem;
     font-weight: 600;
-    min-height: 40px;
+    min-height: 44px; /* cabe o botão fechar de 44px (antes 40px cortava-o) */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2182,8 +2186,8 @@ select:disabled {
     background: rgba(255,255,255,0.2);
     border: none;
     color: #fff;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border-radius: 8px;
     cursor: pointer;
     display: flex;
@@ -2199,7 +2203,7 @@ select:disabled {
    quando o JS chega; o JS e um script inline tiram-no se o banner já foi fechado; antes o
    seletor `:not(.promo-dismissed)` também acertava em about/contact, que não
    têm banner nenhum, e deixava lá o header a 40px do topo do ecrã. */
-body.has-promo .site-header { --hdr-y: var(--promo-h, 40px); }
+body.has-promo .site-header { --hdr-y: var(--promo-h, 44px); }
 body.has-promo .hero-section { padding-top: 7.5rem; }
 
 /* ── Hero Badges Row ──────────────────────────────────────── */
@@ -3251,6 +3255,7 @@ body.has-promo .hero-section { padding-top: 7.5rem; }
     color: var(--color-primary);
     cursor: pointer;
     padding: 0.5rem;
+    min-height: 44px;
     border-radius: 8px;
     transition: var(--transition-fast);
 }
@@ -3264,8 +3269,8 @@ body.has-promo .hero-section { padding-top: 7.5rem; }
     flex: 1;
 }
 .booking-overlay-close {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border-radius: 10px;
     border: 1.5px solid var(--color-border);
     background: var(--color-bg-white);
@@ -3344,8 +3349,8 @@ body.has-promo .hero-section { padding-top: 7.5rem; }
     margin-bottom: 1rem;
 }
 .calendar-nav-btn {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border-radius: 10px;
     border: 1.5px solid var(--color-border);
     background: var(--color-bg-white);
@@ -3385,6 +3390,7 @@ body.has-promo .hero-section { padding-top: 7.5rem; }
 }
 .calendar-day {
     aspect-ratio: 1;
+    min-height: 44px;
     border: none;
     background: none;
     border-radius: 10px;
@@ -3418,6 +3424,14 @@ body.has-promo .hero-section { padding-top: 7.5rem; }
 }
 .calendar-day.empty {
     visibility: hidden;
+}
+/* Telemóvel: os dias só chegavam a 38px de largura em 375px. A grelha (e a
+   linha dos dias da semana, para alinhar) usa 14px do padding do cartão de cada
+   lado: 44px de largura a partir de 375px. Em 360px ficam ~42px, em 320px ~36px. */
+@media (max-width: 480px) {
+    .booking-calendar .calendar-weekdays,
+    .booking-calendar .calendar-days { margin-left: -14px; margin-right: -14px; }
+    .calendar-days { gap: 2px; }
 }
 
 /* Booking Time Grid */
@@ -5113,8 +5127,9 @@ body.quick-picker-locked { overflow: hidden; }
     border-top: 1px solid var(--color-border);
 }
 .blog-related-title { font-family: var(--font-heading); font-weight: 800; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--color-text-light); margin-bottom: 1rem; }
-.blog-related-list { display: flex; flex-direction: column; gap: 0.6rem; }
-.blog-related-list a { font-family: var(--font-heading); font-weight: 600; color: var(--color-primary-dark); text-decoration: none; }
+.blog-related-list { display: flex; flex-direction: column; gap: 0; }
+/* 44px de alvo de toque (antes 26px + 9,6px de intervalo) */
+.blog-related-list a { font-family: var(--font-heading); font-weight: 600; color: var(--color-primary-dark); text-decoration: none; display: flex; align-items: center; min-height: 44px; }
 .blog-related-list a:hover { color: var(--color-primary); text-decoration: underline; }
 
 /* ═══════════════════════════════════════════════════════
@@ -5174,7 +5189,7 @@ body.quick-picker-locked { overflow: hidden; }
     padding: 0.45rem 1rem;
     border-radius: 99px;
     cursor: pointer;
-    min-height: 40px;
+    min-height: 44px;
     border: 1.5px solid transparent;
     transition: var(--transition-fast, all 0.15s ease);
 }
@@ -5247,7 +5262,7 @@ body.quick-picker-locked { overflow: hidden; }
     background-color: #075E54;
     color: #fff;
     text-decoration: none;
-    min-height: 42px;
+    min-height: 44px;
     transition: var(--transition-fast, all 0.15s ease);
 }
 .booking-wa-nudge-btn:hover, .booking-wa-nudge-btn:focus {

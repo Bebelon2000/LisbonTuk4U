@@ -19,6 +19,11 @@
     text-decoration: none;
     font-weight: 600;
     transition: var(--transition-fast);
+    /* Alvo de toque de ~45px sem mexer no layout: o padding alarga a área
+       e a margem negativa devolve o espaço. */
+    display: inline-block;
+    padding: 12px 8px;
+    margin: -12px -8px;
 }
 .td-breadcrumb a:hover { text-decoration: underline; }
 .td-breadcrumb-sep { color: var(--color-text-light); opacity: 0.5; }
@@ -573,7 +578,8 @@
 .td-faq-item:first-child { border-top: 0; padding-top: 0; }
 .td-faq .td-faq-item summary {
     display: block;
-    padding: 0;
+    padding: 10px 0;  /* alvo de toque de 44px (antes 24px)... */
+    margin: -10px 0;  /* ...com o mesmo espaçamento visual */
     font-family: inherit;
     font-size: 0.95rem;
     font-weight: 600;
