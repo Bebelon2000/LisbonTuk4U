@@ -3676,6 +3676,10 @@ body.has-promo .hero-section { padding-top: 7.5rem; }
     accent-color: var(--color-primary);
 }
 
+/* O overlay recebe o foco ao abrir (diálogo acessível): sem contorno à volta do ecrã inteiro;
+   os controlos lá dentro mantêm o seu. */
+.booking-overlay:focus { outline: none; }
+
 /* Tour Summary Sidebar */
 .booking-tour-summary {
     background: var(--color-bg-light);

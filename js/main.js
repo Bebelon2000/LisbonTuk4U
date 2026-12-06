@@ -248,6 +248,7 @@ const I18N = {
         successWa: 'Confirmar via WhatsApp',
         payError: 'Não foi possível iniciar o pagamento.',
         tryAgain: 'Tente novamente ou fale connosco pelo WhatsApp.',
+        prevMonth: 'Mês anterior', nextMonth: 'Mês seguinte', paxLess: 'Menos um passageiro', paxMore: 'Mais um passageiro',
         ppLine: (a, b) => `€${a} a dois · €${b} a cinco`, ppTwo: (a) => `€${a} a dois`, ppNote: (p) => `= €${p} por pessoa`, pickTourTitle: 'Escolha o seu passeio', from: 'Desde', perGroup: 'por grupo', hours: (n) => `${n} horas`, bestSeller: 'Mais vendido',
         contactMessageLabel: 'Mensagem (opcional)', contactMessagePh: 'Conte-nos um pouco sobre o passeio que procura...',
         contactSending: 'A enviar...', contactSuccessTitle: 'Mensagem enviada!',
@@ -289,6 +290,7 @@ const I18N = {
         successWa: 'Confirm via WhatsApp',
         payError: 'We could not start the payment.',
         tryAgain: 'Please try again or contact us on WhatsApp.',
+        prevMonth: 'Previous month', nextMonth: 'Next month', paxLess: 'Remove a passenger', paxMore: 'Add a passenger',
         ppLine: (a, b) => `€${a} for two · €${b} for five`, ppTwo: (a) => `€${a} for two`, ppNote: (p) => `= €${p} per person`, pickTourTitle: 'Choose your tour', from: 'From', perGroup: 'per group', hours: (n) => `${n} hours`, bestSeller: 'Best seller',
         contactMessageLabel: 'Message (optional)', contactMessagePh: 'Tell us a bit about the tour you\'re looking for...',
         contactSending: 'Sending...', contactSuccessTitle: 'Message sent!',
@@ -330,6 +332,7 @@ const I18N = {
         successWa: 'Confirmar por WhatsApp',
         payError: 'No se pudo iniciar el pago.',
         tryAgain: 'Inténtalo de nuevo o escríbenos por WhatsApp.',
+        prevMonth: 'Mes anterior', nextMonth: 'Mes siguiente', paxLess: 'Quitar un pasajero', paxMore: 'Añadir un pasajero',
         ppLine: (a, b) => `€${a} entre dos · €${b} entre cinco`, ppTwo: (a) => `€${a} entre dos`, ppNote: (p) => `= €${p} por persona`, pickTourTitle: 'Elige tu tour', from: 'Desde', perGroup: 'por grupo', hours: (n) => `${n} horas`, bestSeller: 'Más vendido',
         contactMessageLabel: 'Mensaje (opcional)', contactMessagePh: 'Cuéntanos un poco sobre el tour que buscas...',
         contactSending: 'Enviando...', contactSuccessTitle: '¡Mensaje enviado!',
@@ -371,6 +374,7 @@ const I18N = {
         successWa: 'Conferma via WhatsApp',
         payError: 'Impossibile avviare il pagamento.',
         tryAgain: 'Riprova o scrivici su WhatsApp.',
+        prevMonth: 'Mese precedente', nextMonth: 'Mese successivo', paxLess: 'Togli un passeggero', paxMore: 'Aggiungi un passeggero',
         ppLine: (a, b) => `€${a} in due · €${b} in cinque`, ppTwo: (a) => `€${a} in due`, ppNote: (p) => `= €${p} a persona`, pickTourTitle: 'Scegli il tuo tour', from: 'Da', perGroup: 'a gruppo', hours: (n) => `${n} ore`, bestSeller: 'Più venduto',
         contactMessageLabel: 'Messaggio (facoltativo)', contactMessagePh: 'Raccontaci un po\' del tour che stai cercando...',
         contactSending: 'Invio in corso...', contactSuccessTitle: 'Messaggio inviato!',
@@ -412,6 +416,7 @@ const I18N = {
         successWa: 'Confirmer via WhatsApp',
         payError: 'Impossible de démarrer le paiement.',
         tryAgain: 'Réessayez ou contactez-nous sur WhatsApp.',
+        prevMonth: 'Mois précédent', nextMonth: 'Mois suivant', paxLess: 'Retirer un passager', paxMore: 'Ajouter un passager',
         ppLine: (a, b) => `€${a} à deux · €${b} à cinq`, ppTwo: (a) => `€${a} à deux`, ppNote: (p) => `= €${p} par personne`, pickTourTitle: 'Choisissez votre balade', from: 'Dès', perGroup: 'par groupe', hours: (n) => `${n} heures`, bestSeller: 'Best-seller',
         contactMessageLabel: 'Message (facultatif)', contactMessagePh: 'Parlez-nous un peu de la balade que vous recherchez...',
         contactSending: 'Envoi...', contactSuccessTitle: 'Message envoyé !',
@@ -892,6 +897,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const overlayTitle = document.getElementById('booking-overlay-tour-title');
         const closeBtn = document.getElementById('booking-overlay-close');
         const backBtn = document.getElementById('booking-overlay-back');
+        // Diálogo acessível (a marcação está repetida em 45 páginas: os atributos vêm daqui).
+        let lastOpener = null;
+        if (overlay) {
+            overlay.setAttribute('role', 'dialog');
+            overlay.setAttribute('aria-modal', 'true');
+            if (overlayTitle) overlay.setAttribute('aria-labelledby', overlayTitle.id);
+            overlay.setAttribute('tabindex', '-1');
+        }
 
         let state = {
             tourId: null,
@@ -1129,12 +1142,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 </div>
                 <div class="booking-pax-stepper">
-                    <button class="pax-stepper-btn" id="pax-minus" ${state.passengers <= 1 ? 'disabled' : ''}>−</button>
+                    <button class="pax-stepper-btn" id="pax-minus" aria-label="${T.paxLess}" ${state.passengers <= 1 ? 'disabled' : ''}>−</button>
                     <div class="pax-stepper-display">
-                        <div class="pax-stepper-count" id="pax-count">${state.passengers}</div>
+                        <div class="pax-stepper-count" id="pax-count" aria-live="polite">${state.passengers}</div>
                         <div class="pax-stepper-label">${state.passengers === 1 ? T.passenger1 : T.passengerN}</div>
                     </div>
-                    <button class="pax-stepper-btn" id="pax-plus" ${state.passengers >= 10 ? 'disabled' : ''}>+</button>
+                    <button class="pax-stepper-btn" id="pax-plus" aria-label="${T.paxMore}" ${state.passengers >= 10 ? 'disabled' : ''}>+</button>
                 </div>
                 ${state.passengers >= 2 && typeof T.ppNote === 'function' ? `<p class="booking-pp-note">${T.ppNote(Math.round(totalPrice / state.passengers))}</p>` : ''}
                 <div class="booking-multi-tuk-alert ${state.passengers < 6 ? 'hidden' : ''}" id="booking-multi-tuk">
@@ -1172,20 +1185,20 @@ document.addEventListener('DOMContentLoaded', () => {
                         </fieldset>` : ''}
                         <div class="booking-checkout-row">
                             <div>
-                                <label>${T.name} <span class="required">*</span></label>
+                                <label for="bk-name">${T.name} <span class="required">*</span></label>
                                 <input type="text" id="bk-name" placeholder="${T.namePh}" required autocomplete="given-name">
                             </div>
                             <div>
-                                <label>${T.surname} <span class="required">*</span></label>
+                                <label for="bk-surname">${T.surname} <span class="required">*</span></label>
                                 <input type="text" id="bk-surname" placeholder="${T.surnamePh}" required autocomplete="family-name">
                             </div>
                         </div>
                         <div>
-                            <label>${T.email} <span class="required">*</span></label>
+                            <label for="bk-email">${T.email} <span class="required">*</span></label>
                             <input type="email" id="bk-email" placeholder="${T.emailPh}" required autocomplete="email">
                         </div>
                         <div>
-                            <label>${T.phone} <span class="required">*</span></label>
+                            <label for="bk-phone">${T.phone} <span class="required">*</span></label>
                             <input type="tel" id="bk-phone" placeholder="${T.phonePh}" required autocomplete="tel">
                         </div>
                         <div class="booking-pickup">
@@ -1197,7 +1210,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <p class="booking-pickup-hint">${T.pickupHint}</p>
                         </div>
                         <div>
-                            <label>${T.country}</label>
+                            <label for="bk-country">${T.country}</label>
                             <select id="bk-country">
                                 <option value="">${T.selectCountry}</option>
                                 ${Object.entries(T.countries).map(([code, label]) => `<option value="${code}">${label}</option>`).join('')}
@@ -1275,10 +1288,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 </a>
             </div>`;
 
+            // O innerHTML apaga o elemento com foco: guarda-se como encontrá-lo (teclado e leitores de ecrã).
+            const ae = document.activeElement;
+            let focusSel = null;
+            if (ae && overlayBody.contains(ae)) {
+                if (ae.id) focusSel = '#' + ae.id;
+                else if (ae.dataset.date) focusSel = `.calendar-day[data-date="${ae.dataset.date}"]`;
+                else if (ae.dataset.time) focusSel = `.booking-time-pill[data-time="${ae.dataset.time}"]`;
+                else if (ae.dataset.hours) focusSel = `.booking-duration-pill[data-hours="${ae.dataset.hours}"]`;
+                else if (ae.name && ae.value) focusSel = `[name="${ae.name}"][value="${ae.value}"]`;
+            }
             saveFormDraft();
             overlayBody.innerHTML = html;
             bindOverlayEvents();
             restoreFormDraft();
+            if (focusSel) {
+                const el = overlayBody.querySelector(focusSel);
+                if (el && !el.disabled) el.focus({ preventScroll: true });
+                else overlay.focus({ preventScroll: true }); // ex.: o + fica desativado aos 10
+            }
         };
 
         const renderCalendar = () => {
@@ -1296,12 +1324,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             let html = `
                 <div class="calendar-nav">
-                    <button class="calendar-nav-btn" id="cal-prev" ${isPrevDisabled ? 'disabled' : ''}>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                    <button class="calendar-nav-btn" id="cal-prev" aria-label="${T.prevMonth}" ${isPrevDisabled ? 'disabled' : ''}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
                     </button>
                     <span class="calendar-month-title">${MONTH_NAMES_PT[month]} ${year}</span>
-                    <button class="calendar-nav-btn" id="cal-next">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                    <button class="calendar-nav-btn" id="cal-next" aria-label="${T.nextMonth}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
                     </button>
                 </div>
                 <div class="calendar-weekdays">
@@ -1571,15 +1599,33 @@ document.addEventListener('DOMContentLoaded', () => {
             overlayTitle.textContent = tourName(tourId);
             overlayBody.innerHTML = ''; // não herdar o formulário de um overlay anterior
             renderSteps();
+            lastOpener = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
             overlay.classList.add('open');
             document.body.style.overflow = 'hidden';
             overlay.scrollTo(0, 0);
+            overlay.focus({ preventScroll: true });
         };
 
         const close = () => {
             overlay.classList.remove('open');
             document.body.style.overflow = '';
+            if (lastOpener && document.contains(lastOpener)) lastOpener.focus({ preventScroll: true });
+            lastOpener = null;
         };
+
+        // Escape fecha; Tab e Shift+Tab não saem do overlay.
+        document.addEventListener('keydown', (e) => {
+            if (!overlay || !overlay.classList.contains('open')) return;
+            if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+            if (e.key !== 'Tab') return;
+            const items = [...overlay.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+                .filter((el) => !el.hidden && el.getClientRects().length > 0);
+            if (!items.length) return;
+            const first = items[0], last = items[items.length - 1];
+            const inside = overlay.contains(document.activeElement) && document.activeElement !== overlay;
+            if (e.shiftKey && (!inside || document.activeElement === first)) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && (!inside || document.activeElement === last)) { e.preventDefault(); first.focus(); }
+        });
 
         if (closeBtn) closeBtn.addEventListener('click', close);
         if (backBtn) backBtn.addEventListener('click', close);
