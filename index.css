@@ -348,7 +348,10 @@ img {
     display: flex;
     flex-direction: column;
     padding: 2rem 1.5rem;
-    transition: right var(--transition-normal);
+    /* Fechado fica visibility: hidden (depois de deslizar): sai da ordem do Tab e dos leitores de ecrã.
+       Antes o Tab passava por 10-13 links invisíveis no desktop. */
+    visibility: hidden;
+    transition: right var(--transition-normal), visibility 0s linear 0.3s;
     border-radius: 24px 0 0 24px;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
@@ -356,6 +359,8 @@ img {
 
 .mobile-nav-drawer.open {
     right: 0;
+    visibility: visible;
+    transition: right var(--transition-normal), visibility 0s;
 }
 
 .drawer-header {

@@ -601,6 +601,9 @@ document.addEventListener('DOMContentLoaded', () => {
         navDrawer.setAttribute('aria-hidden', 'false');
         if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
+        // O foco entra no menu quando acaba de deslizar: os filhos têm transition: all, que inclui
+        // visibility, e até lá ainda estão hidden (focus() não faz nada).
+        if (menuCloseBtn) setTimeout(() => { if (navDrawer.classList.contains('open')) menuCloseBtn.focus({ preventScroll: true }); }, 320);
     };
 
     const closeDrawer = () => {
@@ -609,6 +612,8 @@ document.addEventListener('DOMContentLoaded', () => {
         navDrawer.setAttribute('aria-hidden', 'true');
         if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
+        // Se o foco estava no menu, volta ao ☰ (não fica num elemento escondido).
+        if (menuToggleBtn && navDrawer.contains(document.activeElement)) menuToggleBtn.focus({ preventScroll: true });
     };
 
     if (menuToggleBtn && menuCloseBtn && navDrawer && drawerOverlay) {
@@ -616,6 +621,9 @@ document.addEventListener('DOMContentLoaded', () => {
         menuCloseBtn.addEventListener('click', closeDrawer);
         drawerOverlay.addEventListener('click', closeDrawer);
         drawerLinks.forEach(link => link.addEventListener('click', closeDrawer));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navDrawer.classList.contains('open')) closeDrawer();
+        });
     }
 
     // ─── 2. Promo Banner ───────────────────────────────────
