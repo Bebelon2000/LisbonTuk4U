@@ -308,8 +308,13 @@ def enrich_tour(lang, slug):
     assert pat.search(html), f"TouristTrip nao encontrado em {path}"
     html = pat.sub(lambda _: f'<script type="application/ld+json">\n{ld}\n    </script>', html, count=1)
 
-    # Cache-bust do CSS dos tours
-    html = re.sub(r"tour-detail\.css\?v=[0-9.]+", "tour-detail.css?v=1.8.0", html)
+    # Cache-bust do CSS dos tours: garante pelo menos a versao com os estilos GEO
+    # (1.8.0), sem nunca baixar uma versao mais recente. Antes forcava 1.8.0 e,
+    # depois de o ?v= subir noutro commit, correr este script desfazia essa subida.
+    def _min_ver(m):
+        cur = tuple(int(x) for x in m.group(1).split("."))
+        return m.group(0) if cur >= (1, 8, 0) else "tour-detail.css?v=1.8.0"
+    html = re.sub(r"tour-detail\.css\?v=([0-9.]+)", _min_ver, html)
 
     open(path, "w", encoding="utf-8", newline="\n").write(html)
 
