@@ -884,6 +884,32 @@ document.addEventListener('DOMContentLoaded', () => {
             calendarMonth: new Date().getMonth(),
             calendarYear: new Date().getFullYear(),
             busyByDate: {}, // "2026-07-12" -> [{startMin, durationMin}] | 'loading' | 'error'
+            checkoutOpen: false, // o cliente já carregou em "Continuar"
+            form: {},            // o que já escreveu no último passo
+        };
+
+        // Cada clique (passageiros, data, mês) volta a desenhar o overlay todo.
+        // Sem isto, mudar os passageiros depois de abrir o último passo fechava-o
+        // e apagava nome, e-mail e telefone (auditoria 2026-12, bug 1).
+        const FORM_FIELDS = ['bk-name', 'bk-surname', 'bk-email', 'bk-phone', 'bk-pickup', 'bk-pickup-detail', 'bk-country'];
+        const saveFormDraft = () => {
+            FORM_FIELDS.forEach((id) => {
+                const el = overlayBody.querySelector('#' + id);
+                if (el) state.form[id] = el.value;
+            });
+            const terms = overlayBody.querySelector('#bk-terms');
+            if (terms) state.form.terms = terms.checked;
+        };
+        const restoreFormDraft = () => {
+            FORM_FIELDS.forEach((id) => {
+                const el = overlayBody.querySelector('#' + id);
+                if (el && state.form[id] !== undefined) el.value = state.form[id];
+            });
+            const terms = overlayBody.querySelector('#bk-terms');
+            if (terms && state.form.terms !== undefined) terms.checked = state.form.terms;
+            const pickupSel = overlayBody.querySelector('#bk-pickup');
+            const pickupDetail = overlayBody.querySelector('#bk-pickup-detail');
+            if (pickupSel && pickupDetail) pickupDetail.hidden = pickupSel.value !== 'hotel';
         };
 
         const calcPrice = (basePrice, pax) => {
@@ -1096,20 +1122,21 @@ document.addEventListener('DOMContentLoaded', () => {
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                     <span>${T.multiTuk(state.passengers, tukCount)}</span>
                 </div>
-                <button class="btn btn-primary btn-block btn-large booking-continue-btn" id="booking-continue-btn">
+                <button class="btn btn-primary btn-block btn-large booking-continue-btn" id="booking-continue-btn"${state.checkoutOpen && state.selectedTime ? ' style="display:none;"' : ''}>
                     ${T.cont} — €${totalPrice}
                 </button>
             </div>`;
 
             // Step 4: Checkout
             const checkoutHidden = !state.selectedTime;
+            const checkoutShown = state.checkoutOpen && !checkoutHidden;
             // Quem vem da página do terminal de cruzeiros já tem a recolha pré-escolhida
             const defaultPickup = /cruise-port/.test(location.pathname) ? 'cruise' : 'hotel';
             // Língua do tour: a escolhida antes (sobrevive a re-renders) ou a do site
             const tourLang = state.tourLang
                 || (TOUR_LANGUAGES.some(([c]) => c === SITE_LANG) ? SITE_LANG : 'en');
             html += `
-            <div class="booking-step ${checkoutHidden ? 'disabled' : ''}" id="booking-step-checkout" style="display:none;">
+            <div class="booking-step ${checkoutHidden ? 'disabled' : ''}" id="booking-step-checkout"${checkoutShown ? '' : ' style="display:none;"'}>
                 <div class="booking-step-header">
                     <span class="booking-step-number">${4 + stepOffset}</span>
                     <div>
@@ -1229,8 +1256,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 </a>
             </div>`;
 
+            saveFormDraft();
             overlayBody.innerHTML = html;
             bindOverlayEvents();
+            restoreFormDraft();
         };
 
         const renderCalendar = () => {
@@ -1300,6 +1329,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         price: parseInt(pill.dataset.price),
                     };
                     state.selectedTime = null; // Reset time when duration changes
+                    state.checkoutOpen = false; // volta a pedir "Continuar" (os dados ficam guardados)
                     renderSteps();
                 });
             });
@@ -1323,6 +1353,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 day.addEventListener('click', () => {
                     state.selectedDate = day.dataset.date;
                     state.selectedTime = null; // Reset time when date changes
+                    state.checkoutOpen = false; // volta a pedir "Continuar" (os dados ficam guardados)
                     fetchAvailability(state.selectedDate); // busca horários ocupados
                     renderSteps();
                     // Smooth scroll to time step
@@ -1361,6 +1392,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 continueBtn.addEventListener('click', () => {
                     const checkoutStep = document.getElementById('booking-step-checkout');
                     const paxStep = document.getElementById('booking-step-pax');
+                    state.checkoutOpen = true;
                     if (checkoutStep) {
                         checkoutStep.style.display = '';
                         checkoutStep.classList.remove('disabled');
@@ -1500,9 +1532,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 calendarYear: new Date().getFullYear(),
                 busyByDate: {},
                 tourLang: null,
+                checkoutOpen: false,
+                form: {},
             };
 
             overlayTitle.textContent = tour.name;
+            overlayBody.innerHTML = ''; // não herdar o formulário de um overlay anterior
             renderSteps();
             overlay.classList.add('open');
             document.body.style.overflow = 'hidden';
