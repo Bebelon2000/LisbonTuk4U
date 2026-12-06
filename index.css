@@ -3650,19 +3650,27 @@ body.has-promo .hero-section { padding-top: 7.5rem; }
     grid-template-columns: 1fr 1fr;
     gap: 1rem;
 }
-.booking-checkout-terms {
+/* <label>: tocar no texto marca a caixa. O 2.º seletor ganha a ".booking-checkout-form label" (display: block, negrito). */
+.booking-checkout-terms,
+.booking-checkout-form .booking-checkout-terms {
     display: flex;
     align-items: flex-start;
     gap: 0.65rem;
     font-size: 0.85rem;
+    font-weight: 400;
     color: var(--color-text-light);
     line-height: 1.4;
+    min-height: 44px;
+    padding: 0.5rem 0;
+    margin-bottom: 0;
+    cursor: pointer;
 }
 .booking-checkout-terms input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
     min-height: auto;
-    margin-top: 2px;
+    margin-top: 0;
+    cursor: pointer;
     flex-shrink: 0;
     accent-color: var(--color-primary);
 }

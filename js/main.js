@@ -1200,10 +1200,10 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <option value="OTHER">${T.other}</option>
                             </select>
                         </div>
-                        <div class="booking-checkout-terms">
+                        <label class="booking-checkout-terms" for="bk-terms">
                             <input type="checkbox" id="bk-terms" required>
                             <span>${T.terms}</span>
-                        </div>
+                        </label>
                         <button type="submit" class="btn btn-primary btn-block btn-large" id="bk-submit-btn">
                             <span id="bk-submit-text">${T.confirm} — €${totalPrice}</span>
                             <span id="bk-submit-loading" class="stripe-loading hidden">
