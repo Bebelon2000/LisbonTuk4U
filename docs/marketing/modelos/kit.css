@@ -1,0 +1,161 @@
+/* Kit de modelos de redes sociais da LisbonTuk4U.
+   Feed 1080×1350 e stories 1080×1920. Exporta para PNG com render.ps1.
+   Paleta e fontes iguais às do site (index.css). As fontes vêm de /assets/fonts. */
+
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-weight: 400 800;
+  src: url('../../../assets/fonts/hanken-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-weight: 400 800;
+  src: url('../../../assets/fonts/hanken-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  src: url('../../../assets/fonts/instrument-serif-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+FEFF;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  src: url('../../../assets/fonts/instrument-serif-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  src: url('../../../assets/fonts/instrument-serif-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+FEFF;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  src: url('../../../assets/fonts/instrument-serif-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --azul: #1C6FB0;        /* azul-azulejo */
+  --naval: #1B2A3A;       /* tinta naval */
+  --rosa: #C9327B;        /* rosa do logótipo, CTA (4,97:1 com branco) */
+  --rosa-suave: #FDEEF6;
+  --ceu: #EDF3F8;         /* fundo azul suave do site */
+  --ouro: #E8A93B;        /* só para as estrelas */
+  --texto-2: #4A5A68;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Hanken Grotesk', Arial, sans-serif;
+  --margem: 72px;
+  /* Azulejo: o mesmo azul-e-branco das saias do tuk-tuk. Um ladrilho de 120 px que se repete. */
+  --azulejo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%23fff'/%3E%3Cg fill='%231C6FB0'%3E%3Ccircle r='27'/%3E%3Ccircle cx='120' r='27'/%3E%3Ccircle cy='120' r='27'/%3E%3Ccircle cx='120' cy='120' r='27'/%3E%3Cpath d='M60 20c10 13 10 27 0 40c-10-13-10-27 0-40z'/%3E%3Cpath d='M60 100c10-13 10-27 0-40c-10 13-10 27 0 40z'/%3E%3Cpath d='M20 60c13-10 27-10 40 0c-13 10-27 10-40 0z'/%3E%3Cpath d='M100 60c-13-10-27-10-40 0c13 10 27 10 40 0z'/%3E%3C/g%3E%3Cg fill='none' stroke='%231C6FB0' stroke-width='3'%3E%3Ccircle cx='60' cy='60' r='45'/%3E%3Cpath d='M60 0v9M60 120v-9M0 60h9M120 60h-9'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle r='13'/%3E%3Ccircle cx='120' r='13'/%3E%3Ccircle cy='120' r='13'/%3E%3Ccircle cx='120' cy='120' r='13'/%3E%3Ccircle cx='60' cy='60' r='7'/%3E%3C/g%3E%3Cg fill='%231C6FB0'%3E%3Ccircle r='6'/%3E%3Ccircle cx='120' r='6'/%3E%3Ccircle cy='120' r='6'/%3E%3Ccircle cx='120' cy='120' r='6'/%3E%3Ccircle cx='60' cy='60' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; }
+body { width: 1080px; overflow: hidden; font-family: var(--sans); color: var(--naval); -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+/* As caixas que encolhem o texto não podem ser espremidas pelo flex: o kit.js é que ajusta. */
+[data-ajustar] { flex: none; }
+
+.peca { position: relative; width: 1080px; overflow: hidden; }
+.feed { height: 1350px; }
+.story { height: 1920px; }
+
+/* Peças comuns */
+.foto { position: absolute; left: 0; right: 0; top: 0; background-size: cover; background-position: center; background-color: var(--ceu); }
+.faixa { position: absolute; left: 0; right: 0; height: 84px; background: var(--azulejo) 0 0 / 84px 84px; }
+.coluna-azulejo { position: absolute; top: 0; bottom: 0; left: 0; width: 132px; background: var(--azulejo) 0 0 / 132px 132px; }
+
+.titulo { font-family: var(--serif); font-weight: 400; line-height: 0.98; letter-spacing: -0.01em; white-space: pre-line; }
+.texto { font-size: 34px; line-height: 1.38; white-space: pre-line; }
+.citacao { font-family: var(--serif); font-style: italic; line-height: 1.12; white-space: pre-line; }
+
+.assinatura { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.assinatura .conta { font-size: 28px; font-weight: 600; color: var(--azul); }
+.assinatura img { height: 70px; width: auto; display: block; }
+
+.estrelas { display: flex; gap: 8px; }
+.avaliacao .estrelas { margin-top: auto; }
+.estrelas svg { width: 44px; height: 44px; fill: var(--ouro); }
+
+.botao { display: inline-block; align-self: flex-start; background: var(--rosa); color: #fff; font-weight: 700; font-size: 32px; padding: 22px 40px; border-radius: 999px; }
+
+/* Postal: foto, faixa de azulejo, painel branco */
+.postal .foto { height: 860px; }
+.postal .faixa { top: 860px; }
+.postal .painel { position: absolute; top: 944px; bottom: 0; left: 0; right: 0; padding: 40px var(--margem) 44px; display: flex; flex-direction: column; gap: 14px; }
+.postal .titulo { font-size: 92px; max-height: 182px; }
+.postal .texto { font-size: 32px; color: var(--texto-2); max-height: 46px; }
+.postal .assinatura { margin-top: auto; }
+
+/* Tour: foto mais baixa, factos e botão */
+.tour .foto { height: 720px; }
+.tour .faixa { top: 720px; }
+.tour .painel { position: absolute; top: 804px; bottom: 0; left: 0; right: 0; padding: 40px var(--margem) 44px; display: flex; flex-direction: column; gap: 18px; }
+.tour .titulo { font-size: 104px; max-height: 110px; }
+.tour .factos { list-style: none; display: grid; gap: 6px; font-size: 34px; line-height: 1.3; }
+.tour .factos li { display: flex; gap: 18px; align-items: baseline; }
+.tour .factos li::before { content: ''; flex: none; width: 16px; height: 16px; background: var(--azul); transform: rotate(45deg) translateY(-3px); }
+.tour .rodape { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
+.tour .rodape img { height: 70px; }
+
+/* Avaliação (feed): coluna de azulejo à esquerda, fundo céu */
+.avaliacao { background: var(--ceu); }
+.avaliacao .conteudo { position: absolute; top: 0; bottom: 0; left: 132px; right: 0; padding: 100px 80px 72px; display: flex; flex-direction: column; gap: 40px; }
+.avaliacao .citacao { font-size: 74px; color: var(--naval); max-height: 680px; }
+.avaliacao .autor { font-size: 32px; font-weight: 600; }
+.avaliacao .autor span { display: block; font-weight: 400; color: var(--texto-2); font-size: 28px; margin-top: 4px; }
+.avaliacao .nota { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; border-top: 2px solid #C9D9E8; padding-top: 32px; }
+.avaliacao .nota-valor { font-family: var(--serif); font-size: 128px; line-height: 0.8; color: var(--azul); }
+.avaliacao .nota-texto { font-size: 28px; line-height: 1.3; color: var(--texto-2); margin-left: 24px; margin-right: auto; padding-bottom: 6px; }
+.avaliacao .nota img { height: 70px; }
+
+/* Dica (slide de carrossel): azulejo inteiro e um ladrilho branco por cima */
+.dica { background: var(--azulejo) 0 0 / 135px 135px; }
+.dica .cartao { position: absolute; left: 90px; right: 90px; top: 135px; bottom: 135px; background: #fff; padding: 72px 68px 60px; display: flex; flex-direction: column; gap: 32px; box-shadow: 0 0 0 14px #fff, 0 0 0 18px var(--azul); }
+.dica .contador { position: absolute; top: 40px; right: 48px; font-size: 26px; font-weight: 600; color: var(--azul); }
+.dica .titulo { font-size: 96px; max-height: 380px; color: var(--naval); margin-top: auto; }
+.dica .texto { font-size: 40px; max-height: 420px; color: var(--naval); }
+.dica .assinatura { margin-top: auto; }
+
+/* Story com foto: título no topo (abaixo da zona da barra do Instagram) */
+.story-foto .foto { height: 1920px; }
+.story-foto .sombra { position: absolute; left: 0; right: 0; top: 0; height: 900px; background: linear-gradient(180deg, rgba(27,42,58,.82) 0%, rgba(27,42,58,.45) 55%, rgba(27,42,58,0) 100%); }
+.story-foto .cabeca { position: absolute; top: 250px; left: var(--margem); right: var(--margem); color: #fff; display: flex; flex-direction: column; gap: 22px; }
+.story-foto .titulo { font-size: 112px; max-height: 340px; }
+.story-foto .texto { font-size: 38px; max-height: 160px; }
+.story-foto .faixa { bottom: 0; }
+.story-foto .conta-chip { position: absolute; bottom: 372px; left: var(--margem); background: #fff; color: var(--azul); font-weight: 700; font-size: 30px; padding: 14px 26px; border-radius: 999px; }
+
+/* Story de avaliação */
+.story-avaliacao { background: var(--ceu); }
+.story-avaliacao .faixa.cima { top: 0; }
+.story-avaliacao .faixa.baixo { bottom: 0; }
+.story-avaliacao .conteudo { position: absolute; top: 280px; bottom: 360px; left: var(--margem); right: var(--margem); display: flex; flex-direction: column; justify-content: center; gap: 44px; }
+.story-avaliacao .citacao { font-size: 80px; max-height: 860px; }
+.story-avaliacao .autor { font-size: 36px; font-weight: 600; }
+.story-avaliacao .autor span { display: block; font-weight: 400; color: var(--texto-2); font-size: 30px; margin-top: 6px; }
+.story-avaliacao .nota { position: absolute; left: var(--margem); right: var(--margem); bottom: 180px; display: flex; align-items: center; gap: 24px; }
+.story-avaliacao .nota-valor { font-family: var(--serif); font-size: 112px; line-height: 0.8; color: var(--azul); }
+.story-avaliacao .nota-texto { font-size: 30px; line-height: 1.3; color: var(--texto-2); }
+
+/* Story de fim de tour: pedido de avaliação com QR (também serve para mostrar no telemóvel) */
+.obrigado { background: var(--naval); color: #fff; }
+.obrigado .faixa.cima { top: 0; }
+.obrigado .conteudo { position: absolute; top: 250px; bottom: 330px; left: var(--margem); right: var(--margem); display: flex; flex-direction: column; gap: 32px; }
+.obrigado .titulo { font-size: 116px; max-height: 240px; }
+.obrigado .texto { font-size: 40px; color: #DCE6F0; max-height: 230px; }
+.obrigado .qr { margin: auto 0; align-self: flex-start; background: #fff; padding: 36px; display: flex; flex-direction: column; align-items: center; gap: 18px; box-shadow: 0 0 0 10px var(--naval), 0 0 0 14px #fff; }
+.obrigado .qr img { width: 600px; height: 600px; display: block; image-rendering: pixelated; }
+.obrigado .qr span { color: var(--naval); font-size: 30px; font-weight: 600; }
+.obrigado .fim { position: absolute; left: var(--margem); right: var(--margem); bottom: 170px; font-size: 32px; line-height: 1.35; color: #DCE6F0; white-space: pre-line; }
+
+/* Guias das zonas que o Instagram tapa: abrir com ?guias=1 (nunca exportar assim) */
+.com-guias .story::before, .com-guias .story::after { content: ''; position: absolute; left: 0; right: 0; background: rgba(255,0,0,.25); z-index: 99; }
+.com-guias .story::before { top: 0; height: 250px; }
+.com-guias .story::after { bottom: 0; height: 340px; }
+.com-guias .feed::before { content: ''; position: absolute; top: 0; bottom: 0; left: 34px; right: 34px; outline: 3px dashed rgba(255,0,0,.6); z-index: 99; }

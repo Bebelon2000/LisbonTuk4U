@@ -1,0 +1,19 @@
+[
+  { "nome": "feed-postal", "modelo": "feed-postal.html", "campos": {} },
+  { "nome": "feed-tour", "modelo": "feed-tour.html", "campos": {} },
+  { "nome": "feed-avaliacao", "modelo": "feed-avaliacao.html", "campos": {} },
+  { "nome": "feed-dica", "modelo": "feed-dica.html", "campos": { "contador": "2/5" } },
+  { "nome": "story-foto", "modelo": "story-foto.html", "campos": {} },
+  { "nome": "story-avaliacao", "modelo": "story-avaliacao.html", "campos": {} },
+  { "nome": "story-obrigado-pt", "modelo": "story-obrigado.html", "campos": {} },
+  {
+    "nome": "story-obrigado-en",
+    "modelo": "story-obrigado.html",
+    "campos": {
+      "titulo": "Thank you for riding with us!",
+      "texto": "If you enjoyed it, please leave a Google review. For a small business, it means a lot.",
+      "legendaqr": "Point your camera here",
+      "fim": "Follow @lisbontuk4u and tag us\nin your photos. See you soon, Susane"
+    }
+  }
+]
