@@ -2,7 +2,7 @@
 
 > **Como usar:** abrir o Claude Code na pasta `C:\Users\berna\Projetos\LisbonTuk4U`, escolher o modelo **Opus 5.5** e o esforço **Extra (xhigh)**, e colar tudo o que está abaixo da linha.
 > Antes, se possível, ativar estes plugins no claude.ai: **VectorLab UI/UX Skills**, **Website Design**, **Axe Accessibility** e **playwright**. O prompt funciona sem eles.
-> Escrito a 2026-12-05.
+> Escrito a 2026-12-05. Atualizado a 2026-12-06 (seletor "Língua do tour" ligado).
 
 ---
 
@@ -43,7 +43,13 @@ Responde-me sempre em português europeu, de forma concisa.
 
 **Alojamento**
 - Hostinger, com **deploy automático a cada push para `main`**.
-- A CDN guarda os ficheiros estáticos durante 1 mês. Por isso, **ao mudar `index.css`, `main.js` ou os ficheiros dos tours, sobe o `?v=` em todas as páginas.** Hoje: `index.css?v=4.10.0`, `main.js?v=3.15.0`.
+- A CDN guarda os ficheiros estáticos durante 1 mês. Por isso, **ao mudar `index.css`, `main.js` ou os ficheiros dos tours, sobe o `?v=` em todas as páginas.** Hoje: `index.css?v=4.10.0`, `main.js?v=3.15.0`, `js/payments-config.js?v=1.1.0`.
+
+**Seletor "Língua do tour"**
+- Está **ligado** e tem de continuar ligado (`tourLanguage: true` em `js/payments-config.js`, desde 2026-12-05).
+- Aparece no último passo da reserva, com 6 opções (EN, PT, ES, IT, FR, DE) e a língua da página pré-escolhida.
+- A língua vai no pedido como `tourLanguage`, fica nos metadados da Stripe e aparece no e-mail da reserva. As funções do Supabase já a suportam.
+- Se o seletor não aparecer ou não enviar a língua, é um bug: reporta-o.
 
 **Ficheiros internos**
 - O `.htaccess` responde 403 a `tools/`, `docs/`, `supabase/`, `*.md`, `itinerarios.txt`, `vercel.json` e ficheiros começados por ponto.
@@ -51,7 +57,6 @@ Responde-me sempre em português europeu, de forma concisa.
 
 **Coisas que parecem bugs e não são**
 - `google-reviews` dá 502: falta faturação no Google Cloud. A causa é de conta, não de código. As avaliações fixas no HTML são o plano B.
-- O seletor **"Língua do tour"** no último passo está desligado de propósito (`tourLanguage: false` em `js/payments-config.js`). Fica assim até as funções novas serem publicadas. Não o ligues.
 - Os e-mails do Resend saem de `onboarding@resend.dev`: o domínio ainda não está verificado.
 
 ## 2. Regras que não se quebram
