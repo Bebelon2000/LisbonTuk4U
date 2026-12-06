@@ -1,11 +1,41 @@
 [
-  { "nome": "feed-postal", "modelo": "feed-postal.html", "campos": {} },
-  { "nome": "feed-tour", "modelo": "feed-tour.html", "campos": {} },
-  { "nome": "feed-avaliacao", "modelo": "feed-avaliacao.html", "campos": {} },
-  { "nome": "feed-dica", "modelo": "feed-dica.html", "campos": { "contador": "2/5" } },
-  { "nome": "story-foto", "modelo": "story-foto.html", "campos": {} },
-  { "nome": "story-avaliacao", "modelo": "story-avaliacao.html", "campos": {} },
-  { "nome": "story-obrigado-pt", "modelo": "story-obrigado.html", "campos": {} },
+  {
+    "nome": "feed-postal",
+    "modelo": "feed-postal.html",
+    "campos": {}
+  },
+  {
+    "nome": "feed-tour",
+    "modelo": "feed-tour.html",
+    "campos": {}
+  },
+  {
+    "nome": "feed-avaliacao",
+    "modelo": "feed-avaliacao.html",
+    "campos": {}
+  },
+  {
+    "nome": "feed-dica",
+    "modelo": "feed-dica.html",
+    "campos": {
+      "contador": "2/5"
+    }
+  },
+  {
+    "nome": "story-foto",
+    "modelo": "story-foto.html",
+    "campos": {}
+  },
+  {
+    "nome": "story-avaliacao",
+    "modelo": "story-avaliacao.html",
+    "campos": {}
+  },
+  {
+    "nome": "story-obrigado-pt",
+    "modelo": "story-obrigado.html",
+    "campos": {}
+  },
   {
     "nome": "story-obrigado-en",
     "modelo": "story-obrigado.html",
@@ -14,6 +44,41 @@
       "texto": "If you enjoyed it, please leave a Google review. For a small business, it means a lot.",
       "legendaqr": "Point your camera here",
       "fim": "Follow @lisbontuk4u and tag us\nin your photos. See you soon, Susane"
+    }
+  },
+  {
+    "nome": "destaque-tours",
+    "modelo": "story-capa-destaque.html",
+    "campos": {
+      "titulo": "Tours"
+    }
+  },
+  {
+    "nome": "destaque-susane",
+    "modelo": "story-capa-destaque.html",
+    "campos": {
+      "titulo": "Susane"
+    }
+  },
+  {
+    "nome": "destaque-reviews",
+    "modelo": "story-capa-destaque.html",
+    "campos": {
+      "titulo": "Reviews"
+    }
+  },
+  {
+    "nome": "destaque-pickup",
+    "modelo": "story-capa-destaque.html",
+    "campos": {
+      "titulo": "Pickup"
+    }
+  },
+  {
+    "nome": "destaque-lisboa",
+    "modelo": "story-capa-destaque.html",
+    "campos": {
+      "titulo": "Lisboa"
     }
   }
 ]

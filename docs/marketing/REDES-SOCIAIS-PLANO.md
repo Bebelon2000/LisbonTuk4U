@@ -3,6 +3,7 @@
 **Data:** 2026-12-06. **Horizonte:** 90 dias, de 07/12/2026 a 07/03/2027.
 **Quem faz:** o Bernardo prepara e agenda, a Susane grava stories e responde. O Claude não entra nas contas (Instagram, Meta, Google).
 **Kit de modelos:** [`modelos/`](modelos/) (HTML/CSS → PNG, secção 9).
+**Para começar já:** [INSTAGRAM-ARRANQUE.md](INSTAGRAM-ARRANQUE.md) (perfil, 4 formatos, primeiras 6 semanas). **Concorrentes:** [CONCORRENTES-INSTAGRAM.md](CONCORRENTES-INSTAGRAM.md).
 
 ## Resumo
 
@@ -121,12 +122,15 @@ As estatísticas internas (alcance, horários, público) e o Facebook não são 
 
 ### Perfil (semana 1)
 
+Textos prontos a copiar em [INSTAGRAM-ARRANQUE.md](INSTAGRAM-ARRANQUE.md), secção 1.
+
+
 - **Nome** (hoje vazio): `LisbonTuk4U | Tuk tuk tours Lisbon` (o campo "nome" conta na pesquisa).
 - **Foto de perfil** (hoje é o logótipo): a Susane no tuk, como no topo do site.
 - **Bio** (hoje só em português do Brasil): `Private electric tuk-tuk tours in Lisbon with Susane, certified guide 🌸 PT EN ES IT FR | Hotel pickup | 5.0★ on Google`
 - **Links** (até 5; hoje: site e Facebook): "Book a tour" (`/en/`), "Reservar" (`/`), "WhatsApp Susane" (com "(ref. IG)"), Facebook.
 - **Botões de contacto:** WhatsApp, e-mail e telefone.
-- **Destaques:** Tours, Susane, Avaliações, Recolha e perguntas, Natal (em dezembro). Os atuais podem ficar como "Lisboa" e "Paisagens"; corrigir "Our Tuor".
+- **Destaques:** Tours & prices, Susane, Reviews, Pickup & FAQ, Lisbon (capas no kit) e Natal em dezembro. "Our Tuor" sai.
 - **Fixados:** trocar os de 2025 por um Reel de apresentação da Susane, um post de tour com preço e uma avaliação.
 - **Facebook:** a mesma foto e descrição, link com `utm_source=facebook`, botão "Enviar mensagem" para o WhatsApp, cancelamento grátis até 48 h.
 
@@ -184,6 +188,7 @@ Ficheiros em [`modelos/`](modelos/): a mesma paleta e as mesmas fontes do site (
 | `story-foto.html` | 1080×1920 | foto com título; o meio fica livre para o autocolante de link | `titulo`, `texto`, `foto`, `foco` |
 | `story-avaliacao.html` | 1080×1920 | avaliação em story | `citacao`, `autor`, `origem` |
 | `story-obrigado.html` | 1080×1920 | fim do tour: obrigado e QR para avaliar | `titulo`, `texto`, `legendaqr`, `fim` |
+| `story-capa-destaque.html` | 1080×1920 | capa dos destaques (o Instagram mostra o círculo do centro) | `titulo` |
 
 Exemplos prontos em [`modelos/exemplos/`](modelos/exemplos/), feitos só com fotos que já estão no site.
 
