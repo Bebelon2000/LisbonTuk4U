@@ -428,6 +428,9 @@ const I18N = {
 const SITE_LANG = (document.documentElement.getAttribute('lang') || 'pt').slice(0, 2).toLowerCase();
 const T = I18N[SITE_LANG] || I18N.pt;
 
+// Scroll suave só para quem não pediu menos movimento no sistema (prefers-reduced-motion).
+const scrollBehavior = () => (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+
 // Nomes dos tours nas outras línguas (os títulos das páginas traduzidas). O PT é TOUR_DATA.name,
 // que continua a ser o item_name enviado ao GA4 (relatórios iguais em todas as línguas).
 const TOUR_NAMES_I18N = {
@@ -797,7 +800,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     : toursSeeMoreBtn.dataset.showText;
             }
             if (!expanded) {
-                toursGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                toursGrid.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
             }
         });
     }
@@ -1414,7 +1417,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     // Smooth scroll to time step
                     setTimeout(() => {
                         const timeStep = document.getElementById('booking-step-time');
-                        if (timeStep) timeStep.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        if (timeStep) timeStep.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
                     }, 100);
                 });
             });
@@ -1426,7 +1429,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     renderSteps();
                     setTimeout(() => {
                         const paxStep = document.getElementById('booking-step-pax');
-                        if (paxStep) paxStep.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        if (paxStep) paxStep.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
                     }, 100);
                 });
             });
@@ -1453,7 +1456,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         checkoutStep.classList.remove('disabled');
                         // Hide continue button
                         continueBtn.style.display = 'none';
-                        checkoutStep.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        checkoutStep.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
                     }
                     // add_payment_info: chegou ao passo de dados/pagamento.
                     const t = state.tourData;
@@ -1860,7 +1863,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         ? seeMoreBtn.dataset.hideText
                         : seeMoreBtn.dataset.showText;
                 }
-                if (!expanded) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (!expanded) grid.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
             });
         }
 
@@ -2126,13 +2129,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 feedback.textContent = '✅ ' + T.contactSuccessTitle + ' ' + T.contactSuccessMsg;
                 feedback.classList.add('contact-form-feedback--success');
                 feedback.hidden = false;
-                feedback.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                feedback.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
             })
             .catch(() => {
                 feedback.textContent = '⚠️ ' + T.contactError;
                 feedback.classList.add('contact-form-feedback--error');
                 feedback.hidden = false;
-                feedback.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                feedback.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
             })
             .finally(() => {
                 submitBtn.disabled = false;

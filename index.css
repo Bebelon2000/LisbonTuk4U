@@ -5400,3 +5400,17 @@ body.quick-picker-locked { overflow: hidden; }
     color: var(--color-text-light);
     margin-top: -0.25rem;
 }
+
+/* ── Menos movimento (prefers-reduced-motion) ──────────────────────────
+   Quem pede menos movimento no sistema não vê pulsações infinitas, deslizes nem
+   scroll suave. 0.01ms (e não 0) para os transitionend/animationend continuarem
+   a disparar. O JS lê a mesma preferência para os scrollIntoView. */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
