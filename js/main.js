@@ -862,12 +862,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 openQuickPicker();
             });
         }
-        if (quickPickerClose) quickPickerClose.addEventListener('click', closeQuickPicker);
+        // Fechar sem escolher tour descarta o dia vindo do calendário da home.
+        const dismissQuickPicker = () => { window._pendingBookingDate = null; closeQuickPicker(); };
+        if (quickPickerClose) quickPickerClose.addEventListener('click', dismissQuickPicker);
         quickPickerOverlay.addEventListener('click', (e) => {
-            if (e.target === quickPickerOverlay) closeQuickPicker();
+            if (e.target === quickPickerOverlay) dismissQuickPicker();
         });
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && quickPickerOverlay.classList.contains('open')) closeQuickPicker();
+            if (e.key === 'Escape' && quickPickerOverlay.classList.contains('open')) dismissQuickPicker();
         });
         quickPickerList.querySelectorAll('.quick-picker-item').forEach((item) => {
             item.addEventListener('click', () => {
@@ -1553,6 +1555,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 form: {},
             };
 
+            // Dia escolhido no calendário de disponibilidade da home (bug: perdia-se).
+            const pending = window._pendingBookingDate;
+            window._pendingBookingDate = null;
+            if (pending && /^\d{4}-\d{2}-\d{2}$/.test(pending)) {
+                const [py, pm] = pending.split('-').map(Number);
+                state.selectedDate = pending;
+                state.calendarYear = py;
+                state.calendarMonth = pm - 1;
+                fetchAvailability(pending);
+            }
+
             overlayTitle.textContent = tourName(tourId);
             overlayBody.innerHTML = ''; // não herdar o formulário de um overlay anterior
             renderSteps();
@@ -1963,6 +1976,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const openBookingFlow = (dateKeyClicked, status) => {
             trackEvent('availability_day_click', { date: dateKeyClicked, status });
+            // A reserva abre com este dia já escolhido (lido e limpo em _bookingOverlay.open).
+            window._pendingBookingDate = dateKeyClicked;
             const stickyBtn = document.getElementById('mobile-sticky-cta-link');
             if (stickyBtn) stickyBtn.click();
         };
