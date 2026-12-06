@@ -8,37 +8,51 @@
 
 - Objetivo: mais **reservas diretas e conversas de WhatsApp** vindas das redes. Seguidores e gostos não são o objetivo.
 - A Susane é a marca: as pessoas reservam pela pessoa. Ela aparece em mais de um terço do conteúdo.
-- Ritmo que cabe na vida da Susane: **2 publicações por semana** preparadas pelo Bernardo de uma vez por mês, e stories dela nos dias de tour.
+- O Instagram está parado desde 1 de agosto (secção 1). Ritmo que cabe na vida da Susane: **2 publicações por semana** preparadas pelo Bernardo de uma vez por mês, e stories dela nos dias de tour.
 - Tudo o que leva ao site tem **UTM**; o WhatsApp leva "(ref. IG)". Assim sabe-se o que dá reservas.
-- No fim de cada tour, a Susane **pede a avaliação no Google** com um QR (já feito no kit).
+- No fim de cada tour, a Susane **pede a avaliação no Google** com o QR que já está no tuk.
 - Dezembro usa os materiais da campanha de Natal (outra sessão, também em `docs/marketing/`). Este plano é a base para depois do Natal.
 
 ## 1. Ponto de partida
 
 **O que já se sabe:** Google 5,0 com 120+ avaliações; 81–93% das visitas ao site são no telemóvel; 61–70% dos turistas reservam a menos de 7 dias, muitos já em Lisboa; quem fala português prefere o WhatsApp; o Google Ads custa 163 € por reserva (teto: 50 €); dezembro a fevereiro é época baixa. O site liga para `instagram.com/lisbontuk4u` e `facebook.com/lisbontuk4u` no rodapé.
 
-**Diagnóstico dos perfis: por fazer.** Nesta sessão, a leitura pública das páginas do Instagram e do Facebook foi bloqueada e a pesquisa na web não encontrou dados de @lisbontuk4u. Os números vêm das capturas do Bernardo.
+### Instagram visto a 2026-12-06 (perfil público)
 
-### Capturas a pedir ao Bernardo (telemóvel, 10 minutos)
+| O que se vê | Leitura |
+|---|---|
+| **98 publicações, 372 seguidores, 348 a seguir** | conta pequena |
+| Últimas publicações: 19/06, 01/07, 20/07 e **01/08/2026**; nada há 18 semanas | no verão, cerca de 2 por mês; depois parou. É o primeiro problema a resolver |
+| Formato habitual: foto ou selfie da Susane com o grupo e uma legenda a contar a história desse grupo | é exatamente o pilar "a Susane visível": manter |
+| Bio e legendas recentes só em português do Brasil ("em nosso TukTuk", "entre em contato"), com 4 hashtags genéricas (#tuktuk, #passeiotuktuk, #tuktuklovers, #tuktuklisbon) | a maioria dos turistas não lê português; faltam palavras que se pesquisam ("tuk tuk tour Lisbon", "private", "electric") |
+| **10 Reels com 237 a 771 visualizações** (mediana ~470, ~5.000 no total) | cada Reel chega a mais gente do que os 372 seguidores: é o formato que traz gente nova, mas só 10 em 98 publicações |
+| Sem nome de perfil (só o @); a foto de perfil é o logótipo | o nome conta na pesquisa do Instagram; as pessoas reservam pela Susane, não pelo logótipo |
+| Links da bio: o site e a página do Facebook; sem WhatsApp | quem fala português prefere o WhatsApp |
+| O link do site já leva `utm_source=ig&utm_medium=social&utm_content=link_in_bio` (o Instagram junta-o sozinho) | já há visitas da bio medidas no GA4 com a origem `ig` |
+| Destaques: "landscapes🌅", "Lisbon", "Our Tuor" | "Tuor" tem um erro; faltam Tours, Susane e Avaliações |
+| 3 publicações fixadas, duas delas de 2025 | trocar pelas 3 mais úteis (secção 5) |
+| Existe uma conta no Threads | fica de fora deste plano |
+
+As estatísticas internas (alcance, horários, público) e o Facebook não são públicos: vêm das capturas do Bernardo.
+
+### Capturas que faltam (Bernardo, no telemóvel, 5 minutos)
 
 | # | Onde | O que mostrar |
 |---|---|---|
-| 1 | Instagram, perfil | seguidores, a seguir, n.º de publicações, bio, link, destaques |
-| 2 | Instagram, as últimas 12 publicações | a grelha, com as datas (abrir as 3 mais recentes) |
-| 3 | Painel profissional > Estatísticas, últimos 90 dias | visualizações, contas alcançadas (seguidores e não seguidores), interações, toques no link, visitas ao perfil |
-| 4 | Estatísticas > Seguidores | crescimento, principais cidades e países, idades, **horários mais ativos** |
-| 5 | Estatísticas > Conteúdo com melhor desempenho | os 5 primeiros por visualizações, com o formato (Reel, carrossel, foto) |
-| 6 | Facebook (Meta Business Suite) > Estatísticas | seguidores da Página, alcance de 90 dias, publicações recentes, recomendações |
-| 7 | Central de Contas da Meta | se o Instagram partilha sozinho para o Facebook; quem é administrador (Susane, Bernardo) |
+| 1 | Painel profissional > Estatísticas, últimos 90 dias | visualizações, contas alcançadas (seguidores e não seguidores), interações, toques no link, visitas ao perfil |
+| 2 | Estatísticas > Seguidores | crescimento, principais cidades e países, idades, **horários mais ativos** |
+| 3 | Estatísticas > Conteúdo com melhor desempenho | os 5 primeiros por visualizações, com o formato (Reel, carrossel, foto) |
+| 4 | Facebook (Meta Business Suite) > Estatísticas | seguidores da Página, alcance de 90 dias, publicações recentes, recomendações |
+| 5 | Central de Contas da Meta | se o Instagram partilha sozinho para o Facebook; quem é administrador (Susane, Bernardo) |
 
 ### Linha de base (preencher com as capturas)
 
 | Métrica | Dia 0 | Dia 30 | Dia 60 | Dia 90 |
 |---|---|---|---|---|
-| Seguidores Instagram / Facebook | a confirmar | | | |
+| Seguidores Instagram / Facebook | 372 / a confirmar | | | |
 | Contas alcançadas (30 dias), % não seguidores | a confirmar | | | |
 | Toques no link (30 dias) | a confirmar | | | |
-| Sessões no site com `utm_source=instagram` ou `facebook` | 0 (UTM ainda não usado) | | | |
+| Sessões no site com origem `ig` ou `facebook` (GA4) | a confirmar no GA4 (o link da bio já leva UTM) | | | |
 | Conversas de WhatsApp com "(ref. IG)" | 0 | | | |
 | Avaliações novas no Google (mês) | a confirmar | | | |
 
@@ -46,7 +60,7 @@
 
 | Métrica | Onde se vê | Para quê |
 |---|---|---|
-| **Reservas e contactos vindos das redes** | GA4 > Aquisição de tráfego > "Origem/meio da sessão" = `instagram / social` ou `facebook / social`, eventos `purchase` e `contact_click`; WhatsApp com "(ref. IG)"; a Susane pergunta "como nos conheceu?" | é a métrica que manda |
+| **Reservas e contactos vindos das redes** | GA4 > Aquisição de tráfego > "Origem/meio da sessão" = `ig / social` ou `facebook / social`, eventos `purchase` e `contact_click`; WhatsApp com "(ref. IG)"; a Susane pergunta "como nos conheceu?" | é a métrica que manda |
 | Toques no link (bio e autocolantes) e visitas ao perfil | Estatísticas do Instagram | mostra se o conteúdo leva ao site |
 | Alcance de não seguidores | Estatísticas, por Reel | é assim que turistas novos nos encontram |
 | Partilhas e guardados por publicação | Estatísticas, por publicação | sinal de conteúdo útil (dicas guardam-se) |
@@ -66,7 +80,7 @@
 | **Lisboa e os miradouros** | 30% | carrosséis de dicas que se guardam (miradouros, pôr do sol, o que ver em 2 horas); um lugar por publicação, sempre com localização | `feed-dica`, `feed-postal` |
 | **Avaliações reais** | 15% | avaliações do Google copiadas tal e qual (cortes marcados com "(…)"), com nome próprio e inicial; fotos de clientes partilhadas com autorização | `feed-avaliacao`, `story-avaliacao` |
 
-- Nas fotos, o tuk é branco com painéis de azulejo azul e flores. Dizer "o tuk de azulejo com flores" para não prometer um tuk todo azul.
+- O tuk é branco, com painéis de azulejo azul e flores: descrevê-lo assim.
 - Os factos (preços, durações, recolha, cancelamento de 48 h) vêm de `supabase/functions/_shared/pricing.ts` e do `llms.txt`. A ficha da GetYourGuide diz 24 h: não copiar de lá.
 
 ## 4. Ritmo realista
@@ -107,28 +121,30 @@
 
 ### Perfil (semana 1)
 
-- **Nome:** `LisbonTuk4U | Tuk tuk tours Lisbon` (o campo "nome" conta na pesquisa).
-- **Foto de perfil:** a Susane no tuk, como no topo do site.
-- **Bio:** `Private electric tuk-tuk tours in Lisbon with Susane, certified guide 🌸 PT EN ES IT FR | Hotel pickup | 5.0★ on Google`
-- **Links** (até 5): "Book a tour" (`/en/` com UTM), "Reservar" (`/` com UTM), "WhatsApp Susane" (com "(ref. IG)").
+- **Nome** (hoje vazio): `LisbonTuk4U | Tuk tuk tours Lisbon` (o campo "nome" conta na pesquisa).
+- **Foto de perfil** (hoje é o logótipo): a Susane no tuk, como no topo do site.
+- **Bio** (hoje só em português do Brasil): `Private electric tuk-tuk tours in Lisbon with Susane, certified guide 🌸 PT EN ES IT FR | Hotel pickup | 5.0★ on Google`
+- **Links** (até 5; hoje: site e Facebook): "Book a tour" (`/en/`), "Reservar" (`/`), "WhatsApp Susane" (com "(ref. IG)"), Facebook.
 - **Botões de contacto:** WhatsApp, e-mail e telefone.
-- **Destaques:** Tours, Susane, Avaliações, Recolha e perguntas, Natal (em dezembro).
+- **Destaques:** Tours, Susane, Avaliações, Recolha e perguntas, Natal (em dezembro). Os atuais podem ficar como "Lisboa" e "Paisagens"; corrigir "Our Tuor".
+- **Fixados:** trocar os de 2025 por um Reel de apresentação da Susane, um post de tour com preço e uma avaliação.
 - **Facebook:** a mesma foto e descrição, link com `utm_source=facebook`, botão "Enviar mensagem" para o WhatsApp, cancelamento grátis até 48 h.
 
 ## 6. Ligação ao site com UTM
 
-Regras: minúsculas e hífens; `utm_source` = `instagram` ou `facebook`; `utm_medium=social`; `utm_campaign` = `bio`, `story`, `reel`, `post`, ou o nome que a campanha de Natal usar; `utm_content` = `tema-aaaammdd`.
+Regras: minúsculas e hífens; `utm_source` = `ig` (o mesmo que o Instagram já usa no link da bio) ou `facebook`; `utm_medium=social`; `utm_campaign` = `bio`, `story`, `reel`, `post`, ou o nome que a campanha de Natal usar; `utm_content` = `tema-aaaammdd`.
 
 | Uso | Link |
 |---|---|
-| Bio, inglês | `https://lisbontuk4u.com/en/?utm_source=instagram&utm_medium=social&utm_campaign=bio` |
-| Bio, português | `https://lisbontuk4u.com/?utm_source=instagram&utm_medium=social&utm_campaign=bio` |
-| Autocolante de link num story sobre um tour | `https://lisbontuk4u.com/en/tours/miradouros.html?utm_source=instagram&utm_medium=social&utm_campaign=story&utm_content=miradouros-20261210` |
+| Bio, inglês | `https://lisbontuk4u.com/en/` (o Instagram junta sozinho `utm_source=ig&utm_medium=social&utm_content=link_in_bio`) |
+| Bio, português | `https://lisbontuk4u.com/` (idem) |
+| Autocolante de link num story sobre um tour | `https://lisbontuk4u.com/en/tours/miradouros.html?utm_source=ig&utm_medium=social&utm_campaign=story&utm_content=miradouros-20261210` |
 | Facebook, botão e publicações | `https://lisbontuk4u.com/?utm_source=facebook&utm_medium=social&utm_campaign=pagina` |
 | WhatsApp a partir do Instagram (PT) | `https://wa.me/351966697738?text=Ol%C3%A1%20Susane!%20Vi%20o%20Instagram%20(ref.%20IG)` |
 | WhatsApp a partir do Instagram (EN) | `https://wa.me/351966697738?text=Hi%20Susane!%20I%20saw%20your%20Instagram%20(ref.%20IG)` |
 
 - O browser do Instagram muitas vezes não diz de onde vem a visita: sem UTM, essas visitas aparecem como "direto".
+- Depois do primeiro story com link, confirmar no GA4 que a visita aparece como `ig / social` com a `utm_campaign=story`.
 - No GA4: Relatórios > Aquisição > Aquisição de tráfego, dimensão "Origem/meio da sessão", com os eventos `purchase` (reserva paga) e `contact_click`.
 
 ## 7. Pedido de avaliação no fim do tour
@@ -140,7 +156,7 @@ Regras: minúsculas e hífens; `utm_source` = `instagram` ou `facebook`; `utm_me
    - ES: "Si les ha gustado, una reseña en Google me ayuda muchísimo. Solo tienen que apuntar la cámara aquí."
    - FR: "Si vous avez aimé, un avis sur Google m'aide énormément. Il suffit de scanner ici."
    - IT: "Se vi è piaciuto, una recensione su Google mi aiuta tantissimo. Basta inquadrare qui."
-3. **O que mostra:** `modelos/exemplos/story-obrigado-pt.png` ou `-en.png` no telemóvel, ou o mesmo impresso em A6 e plastificado no tuk. O QR abre `https://search.google.com/local/writereview?placeid=ChIJeeURJo8zGQ0RWeTL8MF73v4`. **Testar o QR com um telemóvel antes de imprimir.**
+3. **O que mostra:** o QR que já está no tuk. Para stories, ou para mostrar no telemóvel, há `modelos/exemplos/story-obrigado-pt.png` e `-en.png`, com um QR para `https://search.google.com/local/writereview?placeid=ChIJeeURJo8zGQ0RWeTL8MF73v4`.
 4. **No mesmo dia:** mensagem de WhatsApp com o link da avaliação, as fotos do grupo e "identifique @lisbontuk4u nas suas fotos".
 5. **Regras do Google:** não oferecer descontos nem brindes em troca de avaliações; pedir a todos os clientes, não só aos que parecem satisfeitos.
 6. A Susane responde a todas as avaliações; as melhores entram no modelo `feed-avaliacao`.
@@ -149,7 +165,7 @@ Regras: minúsculas e hífens; `utm_source` = `instagram` ou `facebook`; `utm_me
 
 | Período | Foco |
 |---|---|
-| **Semana 1** (07–13 dez) | capturas e linha de base; perfil arrumado (secção 5); links com UTM; partilha automática para o Facebook; QR de avaliação no tuk; 1.º Reel (os 5 clipes do iPhone 17) |
+| **Semana 1** (07–13 dez) | capturas e linha de base; perfil arrumado (secção 5); links com UTM; partilha automática para o Facebook; 1.º Reel (os 5 clipes do iPhone 17) |
 | **Natal** (14 dez–06 jan) | campanha de Natal com os materiais da outra sessão em `docs/marketing/` (vale-presente "Ofereça Lisboa" e "Tour das Luzes de Natal" ao pôr do sol); não se duplica aqui. Por cada publicação de Natal, uma dos pilares. O vale-presente vende-se a quem está em casa (portugueses, antigos clientes): no Facebook pesa mais |
 | **Janeiro** (07 jan–02 fev) | época baixa: "Lisboa sem filas"; série semanal "Curiosidade da Susane"; carrosséis de dicas; avaliações; gravar o arquivo novo |
 | **Fevereiro** (03 fev–02 mar) | São Valentim (14/02): passeio a dois ao fim da tarde com um tour que já existe (à la Carte), se a Susane quiser; Carnaval (09/02); começar a Páscoa (28/03/2027), que se reserva em fevereiro e março |
@@ -184,6 +200,6 @@ O texto encolhe sozinho até caber, mas há um mínimo: se passar, encurtar o te
 
 ## 10. Próximos passos
 
-- **Bernardo:** capturas (secção 1); perfil e links com UTM (secções 5 e 6); ativar a partilha para o Facebook; testar o QR com um telemóvel; preparar e agendar o 1.º mês.
-- **Susane:** aprovar o ritmo da secção 4; usar o QR no fim dos tours; gravar clipes verticais; pedir autorização para partilhar as fotos dos clientes.
+- **Bernardo:** capturas (secção 1); perfil e links com UTM (secções 5 e 6); ativar a partilha para o Facebook; preparar e agendar o 1.º mês.
+- **Susane:** aprovar o ritmo da secção 4; pedir a avaliação com o QR do tuk no fim dos tours; gravar clipes verticais; pedir autorização para partilhar as fotos dos clientes.
 - **Por decidir:** impulsionar com dinheiro ao dia 90 (secção 8); quem responde às mensagens quando a Susane está a conduzir.
