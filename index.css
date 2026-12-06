@@ -2187,7 +2187,8 @@ select:disabled {
 .promo-close:hover { background: rgba(255,255,255,0.35); }
 
 /* Offset do header para o banner — por transform (composto na GPU), nunca por
-   `top`. `has-promo` é posto pelo JS só nas páginas que têm banner; antes o
+   `top`. `has-promo` vem no <body> das homes (as únicas com banner) para não haver salto
+   quando o JS chega; o JS e um script inline tiram-no se o banner já foi fechado; antes o
    seletor `:not(.promo-dismissed)` também acertava em about/contact, que não
    têm banner nenhum, e deixava lá o header a 40px do topo do ecrã. */
 body.has-promo .site-header { --hdr-y: var(--promo-h, 40px); }

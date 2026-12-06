@@ -670,6 +670,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     } else if (promoBanner) {
         promoBanner.classList.add('hidden');
+        document.body.classList.remove('has-promo'); // vem no HTML das homes
         document.body.classList.add('promo-dismissed');
     }
 

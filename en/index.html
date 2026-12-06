@@ -66,7 +66,7 @@
     <link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="../index.css?v=4.13.0">
+    <link rel="stylesheet" href="../index.css?v=4.14.0">
 
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json">
@@ -238,7 +238,7 @@
         })(window, document, "clarity", "script", "xlf535y02x");
     </script>
 </head>
-<body class="landing-page">
+<body class="landing-page has-promo">
 
     <!-- ═══════════════════════════════════════════════════════
          PROMO BANNER (dismissable, animated gradient)
@@ -253,6 +253,8 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
     </div>
+    <!-- has-promo vem no HTML (sem salto quando o main.js chega); se o banner já foi fechado nesta sessão, sai antes da 1.ª pintura -->
+    <script>try { if (sessionStorage.getItem('promoDismissed')) { document.getElementById('promo-banner').classList.add('hidden'); document.body.classList.remove('has-promo'); document.body.classList.add('promo-dismissed'); } } catch (e) {}</script>
 
     <!-- ═══════════════════════════════════════════════════════
          HEADER / NAVIGATION
@@ -1122,7 +1124,7 @@
 
 
     <script src="../js/payments-config.js?v=1.1.0"></script>
-    <script src="../js/main.js?v=3.18.0"></script>
+    <script src="../js/main.js?v=3.19.0"></script>
 
 </body>
 </html>
