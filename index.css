@@ -63,11 +63,14 @@
        escurecido para 4,97:1 mantendo o tom rosa da marca. */
     --color-accent: #C9327B;         /* rosa do logótipo — CTAs principais */
     --color-accent-hover: #AD2A69;
+    /* Texto pequeno rosa sobre fundos claros (#EDF3F8, #FDEEF6): o #C9327B dava 4,43:1. */
+    --color-accent-text: #BF2F75;
     --color-pink: #FF69B4;           /* rosa do logótipo (decorativo) */
     --color-pink-soft: #FDEEF6;      /* fundo rosa suave */
     --color-blue-soft: #E8F2FD;      /* fundo azul suave */
     --color-gold: #E8A93B;           /* estrelas de avaliação */
     --color-electric: #12A77B;
+    --color-electric-text: #0B7D5B;  /* verde para texto: o #12A77B dá 3,07:1 em branco */
     --color-terracotta: #C8401F;     /* botão primário do hero, acentos de telhado */
     --color-terracotta-hover: #A83518;
     --gradient-brand: linear-gradient(120deg, #2196F3 0%, #7E6BD9 55%, #FF69B4 100%);
@@ -176,7 +179,7 @@ img {
 .section-eyebrow {
     display: block;
     margin-bottom: 0.75rem;
-    color: var(--color-accent);
+    color: var(--color-accent-text);
     font-family: var(--font-heading);
     font-size: 0.82rem;
     font-weight: 800;
@@ -4458,7 +4461,7 @@ body.lightbox-open { overflow: hidden; }
     font-family: var(--font-body);
     font-weight: 600;
     font-size: 0.78rem;
-    color: var(--color-accent);
+    color: var(--color-accent-text);
     background: var(--color-pink-soft);
     padding: 0.12rem 0.5rem;
     border-radius: 999px;
@@ -5325,8 +5328,8 @@ body.quick-picker-locked { overflow: hidden; }
 .avail-dot--ok { background: var(--color-electric); }
 .avail-dot--low { background: var(--color-gold); }
 .avail-dot--full { background: var(--color-terracotta); }
-.avail-day--ok .avail-day-status { color: var(--color-electric); }
-.avail-day--low .avail-day-status { color: #B8860B; }
+.avail-day--ok .avail-day-status { color: var(--color-electric-text); }
+.avail-day--low .avail-day-status { color: #946C08; } /* #B8860B dava 3,25:1 */
 .avail-day--full { opacity: 0.6; cursor: default; }
 .avail-day--full .avail-day-status { color: var(--color-terracotta); }
 .avail-day--full:hover { transform: none; box-shadow: none; border-color: var(--color-border); }
