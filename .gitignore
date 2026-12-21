@@ -31,3 +31,5 @@ live_index.*
 
 # Backups locais de imagens originais (pré-otimização)
 assets/img/_backup_orig/
+
+__pycache__/
