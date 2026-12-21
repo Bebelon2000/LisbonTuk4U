@@ -11,7 +11,7 @@ O que faz (idempotente, pode correr-se varias vezes):
      knowsLanguage, oferta de pagamento.
 
 Os factos vem da pagina (h1, paragens, descricao) e da tabela TOURS abaixo, que
-tem de espelhar supabase/functions/_shared/pricing.ts.
+e lida de supabase/functions/_shared/pricing.ts (tools/pricing_source.py).
 
 Uso:  python tools/geo_enrich.py
 """
@@ -23,16 +23,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://lisbontuk4u.com"
 LANGS = ["pt", "en", "es", "it", "fr"]
 
-# Espelha pricing.ts (preco por tuk-tuk, ate 5 pessoas)
-TOURS = {
-    "a-la-carte": {"price": None, "hours": None, "options": {1: 120, 2: 180, 3: 240, 4: 300, 5: 360}},
-    "lisboa-autentica": {"price": 150, "hours": 1.5},
-    "belem": {"price": 180, "hours": 2},
-    "half-day": {"price": 300, "hours": 4},
-    "centro-historico": {"price": 180, "hours": 2},
-    "miradouros": {"price": 240, "hours": 3},
-    "full-lisboa": {"price": 360, "hours": 5},
-}
+# Precos e duracoes lidos de supabase/functions/_shared/pricing.ts (fonte unica)
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pricing_source import load_tours
+
+TOURS = load_tours()
 
 T = {
     "pt": {
@@ -68,7 +64,7 @@ T = {
         "summary_stops": " The route has {n} stops, including {top}.",
         "summary_alc": " The route is tailor-made: you choose the neighbourhoods, viewpoints and monuments you want to see.",
         "summary_tail": " It includes free hotel pick-up in Lisbon (or meet at the Hard Rock Café), commentary in English, Portuguese, Spanish, Italian, French and German, and free cancellation up to 48 hours before.",
-        "facts": [("Duration", "{dur}"), ("Price", "{price} per group (up to 5 people)"), ("Type", "Private, your group only"), ("Vehicle", "100% electric tuk-tuk"), ("Languages", "EN · PT · ES · IT · FR"), ("Start", "Hotel pick-up or Hard Rock Café"), ("Cancellation", "Free up to 48h before")],
+        "facts": [("Duration", "{dur}"), ("Price", "{price} per group (up to 5 people)"), ("Type", "Private, your group only"), ("Vehicle", "100% electric tuk-tuk"), ("Languages", "EN · PT · ES · IT · FR · DE"), ("Start", "Hotel pick-up or Hard Rock Café"), ("Cancellation", "Free up to 48h before")],
         "faq_title": "Frequently asked questions",
         "q_price": "How much does the {name} tour cost?",
         "a_price": "It costs {price} per group, not per person. Each tuk-tuk takes up to 5 people. Groups of 6 to 10 get 2 tuk-tuks and the price doubles ({double}). Payment is online by card (Stripe), with no hidden fees.",
@@ -92,7 +88,7 @@ T = {
         "summary_stops": " La ruta tiene {n} paradas, entre ellas {top}.",
         "summary_alc": " La ruta es a medida: tú eliges los barrios, miradores y monumentos que quieres ver.",
         "summary_tail": " Incluye recogida gratuita en el hotel en Lisboa (o encuentro junto al Hard Rock Café), explicaciones en español, portugués, inglés, italiano, francés y alemán, y cancelación gratuita hasta 48 horas antes.",
-        "facts": [("Duración", "{dur}"), ("Precio", "{price} por grupo (hasta 5 personas)"), ("Tipo", "Privado, solo tu grupo"), ("Vehículo", "Tuk-tuk 100% eléctrico"), ("Idiomas", "ES · PT · EN · IT · FR"), ("Inicio", "Recogida en el hotel o Hard Rock Café"), ("Cancelación", "Gratis hasta 48h antes")],
+        "facts": [("Duración", "{dur}"), ("Precio", "{price} por grupo (hasta 5 personas)"), ("Tipo", "Privado, solo tu grupo"), ("Vehículo", "Tuk-tuk 100% eléctrico"), ("Idiomas", "ES · PT · EN · IT · FR · DE"), ("Inicio", "Recogida en el hotel o Hard Rock Café"), ("Cancelación", "Gratis hasta 48h antes")],
         "faq_title": "Preguntas frecuentes",
         "q_price": "¿Cuánto cuesta el tour {name}?",
         "a_price": "Cuesta {price} por grupo, no por persona. Cada tuk-tuk lleva hasta 5 personas. Para grupos de 6 a 10 personas se reservan 2 tuk-tuks y el precio se duplica ({double}). El pago es online con tarjeta (Stripe), sin tasas ocultas.",
@@ -115,8 +111,8 @@ T = {
         "summary": "<strong>{name}</strong> è un tour <strong>privato</strong> in tuk-tuk 100% elettrico a Lisbona, organizzato da LisbonTuk4U e guidato da Susane, guida certificata. Dura <strong>{dur}</strong> e costa <strong>{price} a gruppo</strong> (fino a 5 persone per tuk-tuk — il prezzo non è a persona).",
         "summary_stops": " Il percorso ha {n} tappe, tra cui {top}.",
         "summary_alc": " Il percorso è su misura: scegli tu i quartieri, i belvedere e i monumenti da vedere.",
-        "summary_tail": " Include il ritiro gratuito in hotel a Lisbona (o incontro vicino all'Hard Rock Café), spiegazioni in italiano, portoghese, inglese, spagnolo e francese, e cancellazione gratuita fino a 48 ore prima.",
-        "facts": [("Durata", "{dur}"), ("Prezzo", "{price} a gruppo (fino a 5 persone)"), ("Tipo", "Privato, solo il tuo gruppo"), ("Veicolo", "Tuk-tuk 100% elettrico"), ("Lingue", "IT · PT · EN · ES · FR"), ("Partenza", "Ritiro in hotel o Hard Rock Café"), ("Cancellazione", "Gratuita fino a 48h prima")],
+        "summary_tail": " Include il ritiro gratuito in hotel a Lisbona (o incontro vicino all'Hard Rock Café), spiegazioni in italiano, portoghese, inglese, spagnolo, francese e tedesco, e cancellazione gratuita fino a 48 ore prima.",
+        "facts": [("Durata", "{dur}"), ("Prezzo", "{price} a gruppo (fino a 5 persone)"), ("Tipo", "Privato, solo il tuo gruppo"), ("Veicolo", "Tuk-tuk 100% elettrico"), ("Lingue", "IT · PT · EN · ES · FR · DE"), ("Partenza", "Ritiro in hotel o Hard Rock Café"), ("Cancellazione", "Gratuita fino a 48h prima")],
         "faq_title": "Domande frequenti",
         "q_price": "Quanto costa il tour {name}?",
         "a_price": "Costa {price} a gruppo, non a persona. Ogni tuk-tuk porta fino a 5 persone. Per gruppi da 6 a 10 persone si prenotano 2 tuk-tuk e il prezzo raddoppia ({double}). Il pagamento è online con carta (Stripe), senza costi nascosti.",
@@ -139,8 +135,8 @@ T = {
         "summary": "<strong>{name}</strong> est une balade <strong>privée</strong> en tuk-tuk 100 % électrique dans Lisbonne, organisée par LisbonTuk4U et guidée par Susane, guide certifiée. Elle dure <strong>{dur}</strong> et coûte <strong>{price} par groupe</strong> (jusqu'à 5 personnes par tuk-tuk — le prix n'est pas par personne).",
         "summary_stops": " L'itinéraire compte {n} arrêts, dont {top}.",
         "summary_alc": " L'itinéraire est sur mesure : vous choisissez les quartiers, belvédères et monuments à voir.",
-        "summary_tail": " Prise en charge gratuite à l'hôtel à Lisbonne (ou rendez-vous près du Hard Rock Café), commentaires en français, portugais, anglais, espagnol et italien, et annulation gratuite jusqu'à 48 heures avant.",
-        "facts": [("Durée", "{dur}"), ("Prix", "{price} par groupe (jusqu'à 5 personnes)"), ("Type", "Privée, votre groupe uniquement"), ("Véhicule", "Tuk-tuk 100 % électrique"), ("Langues", "FR · PT · EN · ES · IT"), ("Départ", "Prise en charge à l'hôtel ou Hard Rock Café"), ("Annulation", "Gratuite jusqu'à 48h avant")],
+        "summary_tail": " Prise en charge gratuite à l'hôtel à Lisbonne (ou rendez-vous près du Hard Rock Café), commentaires en français, portugais, anglais, espagnol, italien et allemand, et annulation gratuite jusqu'à 48 heures avant.",
+        "facts": [("Durée", "{dur}"), ("Prix", "{price} par groupe (jusqu'à 5 personnes)"), ("Type", "Privée, votre groupe uniquement"), ("Véhicule", "Tuk-tuk 100 % électrique"), ("Langues", "FR · PT · EN · ES · IT · DE"), ("Départ", "Prise en charge à l'hôtel ou Hard Rock Café"), ("Annulation", "Gratuite jusqu'à 48h avant")],
         "faq_title": "Questions fréquentes",
         "q_price": "Combien coûte la balade {name} ?",
         "a_price": "Elle coûte {price} par groupe, pas par personne. Chaque tuk-tuk accueille jusqu'à 5 personnes. Pour les groupes de 6 à 10 personnes, 2 tuk-tuks sont réservés et le prix double ({double}). Le paiement se fait en ligne par carte (Stripe), sans frais cachés.",
@@ -251,9 +247,9 @@ def enrich_tour(lang, slug):
     if alc:
         offers = {
             "@type": "AggregateOffer",
-            "lowPrice": "120",
-            "highPrice": "360",
-            "offerCount": "5",
+            "lowPrice": str(min(data["options"].values())),
+            "highPrice": str(max(data["options"].values())),
+            "offerCount": str(len(data["options"])),
             "priceCurrency": "EUR",
             "availability": "https://schema.org/InStock",
             "url": url,
