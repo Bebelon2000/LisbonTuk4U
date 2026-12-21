@@ -33,8 +33,11 @@ export const TOUR_PRICING: Record<string, TourPrice> = {
 };
 
 // Deriva a duração (em horas) de uma reserva já paga, SEM precisar de a
-// gravar na BD: para tours fixos vem da tabela; para o à la carte, o preço
-// por tuk identifica de forma única a duração escolhida.
+// gravar na BD: para tours fixos vem da tabela; para o à la carte, é a opção
+// com o menor preço >= valor pago por tuk. Assim um desconto, ou uma reserva
+// paga antes de um aumento, continua a dar a duração certa.
+// ⚠️ Só funciona se o valor pago ficar acima do preço da opção anterior: com a
+// tabela atual, descontos até 16%. Para mais do que isso, gravar a duração na BD.
 export function getTourDurationHours(
   tourId: string,
   amountCents: number,
@@ -43,11 +46,12 @@ export function getTourDurationHours(
   const t = TOUR_PRICING[tourId];
   if (!t) return 3; // fallback prudente
   if (t.isALaCarte) {
-    const perTuk = Math.round(amountCents / Math.max(1, tuks) / 100);
-    for (const [h, price] of Object.entries(t.durationOptions ?? {})) {
-      if (price === perTuk) return Number(h);
-    }
-    return 5; // não reconhecido -> assume o máximo (mais seguro)
+    const perTukCents = amountCents / Math.max(1, tuks);
+    const match = Object.entries(t.durationOptions ?? {})
+      .sort(([, a], [, b]) => a - b)
+      .find(([, price]) => price * 100 >= perTukCents);
+    // valor em falta ou acima da tabela -> assume o máximo (mais seguro)
+    return perTukCents > 0 && match ? Number(match[0]) : 5;
   }
   return t.durationHours ?? 3;
 }
