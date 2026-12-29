@@ -229,17 +229,24 @@ const I18N = {
         multiTuk: (n, t) => `Para ${n} passageiros serão necessários ${t} tuk-tuks — o preço é calculado automaticamente.`,
         cont: 'Continuar', checkoutTitle: 'Finalizar Reserva',
         name: 'Nome', surname: 'Apelido', email: 'Email', phone: 'Telemóvel', country: 'País',
-        namePh: 'Nome', surnamePh: 'Apelido', emailPh: 'email@exemplo.com', phonePh: '+351 9XX XXX XXX',
-        selectCountry: 'Selecionar país', other: 'Outro',
+        namePh: 'Nome', surnamePh: 'Apelido', emailPh: 'email@exemplo.com',
         tourLang: 'Língua do tour',
         pickup: 'Onde o vamos buscar?', optional: 'opcional', pickupOpts: { hotel: 'Hotel ou alojamento em Lisboa', cruise: 'Terminal de cruzeiros', hardrock: 'Hard Rock Café (Av. da Liberdade)', later: 'Combinar depois por WhatsApp' }, pickupDetailPh: 'Nome do hotel ou morada', pickupHint: 'Recolha grátis. A Susane confirma o ponto exato por WhatsApp.',
         countries: { PT: 'Portugal', BR: 'Brasil', US: 'Estados Unidos', GB: 'Reino Unido', FR: 'França', DE: 'Alemanha', ES: 'Espanha', IT: 'Itália', NL: 'Países Baixos' },
         terms: 'Concordo com os termos da reserva e a política de cancelamento gratuito até 48h antes.',
-        confirm: 'CONFIRMAR RESERVA', processing: 'A processar...',
+        confirm: 'CONTINUAR PARA O PAGAMENTO', processing: 'A processar...',
         secure: 'Reserva segura · Cancelamento gratuito até 48h antes',
         dateReassure: '✓ Cancelamento grátis até 48h antes · avaliação 5,0 ★ no Google',
         slotsLeft: (n) => `⏳ Últimos ${n} horários disponíveis para este dia`,
-        orWa: 'Prefere reservar por WhatsApp? Respondemos em minutos.',
+        orWa: 'Prefere reservar por WhatsApp? Escreva diretamente à Susane.',
+        payNote: 'A seguir: página segura da Stripe para pagar com cartão. O total é para todo o grupo, sem taxas extra.',
+        rated: '5,0 ★ no Google',
+        dialPh: 'Indicativo',
+        dialOther: 'Outro (escreva com +)',
+        dialError: 'Escreva o número completo, a começar por + e o indicativo do país.',
+        resumeNote: 'Os seus dados ficaram guardados. Confirme e continue quando quiser.',
+        slotGone: 'Esse horário já não está disponível. Escolha outro, os seus dados continuam guardados.',
+        waMsgFull: (tour, date, pax) => `Olá! No site já não há horários para o tour ${tour} em ${date}, ${pax} pessoa(s). Há outra hipótese?`,
         waCta: 'Reservar por WhatsApp',
         waMsg: (tour, date, time, pax) => `Olá! Gostaria de reservar o tour ${tour} para ${date} às ${time}, ${pax} pessoa(s). Podem confirmar a disponibilidade?`,
         subtotal: 'Subtotal', totalDue: 'Total devido',
@@ -271,17 +278,24 @@ const I18N = {
         multiTuk: (n, t) => `${n} passengers require ${t} tuk-tuks — the price is calculated automatically.`,
         cont: 'Continue', checkoutTitle: 'Complete Booking',
         name: 'First name', surname: 'Last name', email: 'Email', phone: 'Mobile phone', country: 'Country',
-        namePh: 'First name', surnamePh: 'Last name', emailPh: 'email@example.com', phonePh: '+1 555 000 0000',
-        selectCountry: 'Select country', other: 'Other',
+        namePh: 'First name', surnamePh: 'Last name', emailPh: 'email@example.com',
         tourLang: 'Tour language',
         pickup: 'Where should we pick you up?', optional: 'optional', pickupOpts: { hotel: 'Hotel or accommodation in Lisbon', cruise: 'Cruise terminal', hardrock: 'Hard Rock Café (Av. da Liberdade)', later: 'Arrange later on WhatsApp' }, pickupDetailPh: 'Hotel name or address', pickupHint: 'Free pickup. Susane confirms the exact spot on WhatsApp.',
         countries: { PT: 'Portugal', BR: 'Brazil', US: 'United States', GB: 'United Kingdom', FR: 'France', DE: 'Germany', ES: 'Spain', IT: 'Italy', NL: 'Netherlands' },
         terms: 'I agree to the booking terms and the free-cancellation policy (up to 48h before).',
-        confirm: 'CONFIRM BOOKING', processing: 'Processing...',
+        confirm: 'CONTINUE TO PAYMENT', processing: 'Processing...',
         secure: 'Secure booking · Free cancellation up to 48h before',
         dateReassure: '✓ Free cancellation up to 48h before · rated 5.0 ★ on Google',
         slotsLeft: (n) => `⏳ Last ${n} time slots available for this day`,
-        orWa: 'Prefer to book via WhatsApp? We reply in minutes.',
+        orWa: 'Prefer to book via WhatsApp? Message Susane directly.',
+        payNote: 'Next: Stripe’s secure page to pay by card. The total is for your whole group, with no extra fees.',
+        rated: '5.0 ★ on Google',
+        dialPh: 'Code',
+        dialOther: 'Other (type it with +)',
+        dialError: 'Enter the full number, starting with + and the country code.',
+        resumeNote: 'Your details are saved. Check them and continue when you are ready.',
+        slotGone: 'That time is no longer available. Choose another one, your details are still saved.',
+        waMsgFull: (tour, date, pax) => `Hi! The website shows no times left for the ${tour} tour on ${date}, ${pax} person(s). Is there another option?`,
         waCta: 'Book via WhatsApp',
         waMsg: (tour, date, time, pax) => `Hi! I'd like to book the ${tour} tour for ${date} at ${time}, ${pax} person(s). Can you confirm availability?`,
         subtotal: 'Subtotal', totalDue: 'Total due',
@@ -313,17 +327,24 @@ const I18N = {
         multiTuk: (n, t) => `Para ${n} pasajeros se necesitan ${t} tuk-tuks — el precio se calcula automáticamente.`,
         cont: 'Continuar', checkoutTitle: 'Finalizar Reserva',
         name: 'Nombre', surname: 'Apellido', email: 'Email', phone: 'Móvil', country: 'País',
-        namePh: 'Nombre', surnamePh: 'Apellido', emailPh: 'email@ejemplo.com', phonePh: '+34 6XX XXX XXX',
-        selectCountry: 'Seleccionar país', other: 'Otro',
+        namePh: 'Nombre', surnamePh: 'Apellido', emailPh: 'email@ejemplo.com',
         tourLang: 'Idioma del tour',
         pickup: '¿Dónde te recogemos?', optional: 'opcional', pickupOpts: { hotel: 'Hotel o alojamiento en Lisboa', cruise: 'Terminal de cruceros', hardrock: 'Hard Rock Café (Av. da Liberdade)', later: 'Acordar después por WhatsApp' }, pickupDetailPh: 'Nombre del hotel o dirección', pickupHint: 'Recogida gratuita. Susane confirma el punto exacto por WhatsApp.',
         countries: { PT: 'Portugal', BR: 'Brasil', US: 'Estados Unidos', GB: 'Reino Unido', FR: 'Francia', DE: 'Alemania', ES: 'España', IT: 'Italia', NL: 'Países Bajos' },
         terms: 'Acepto las condiciones de la reserva y la política de cancelación gratuita hasta 48h antes.',
-        confirm: 'CONFIRMAR RESERVA', processing: 'Procesando...',
+        confirm: 'CONTINUAR AL PAGO', processing: 'Procesando...',
         secure: 'Reserva segura · Cancelación gratuita hasta 48h antes',
         dateReassure: '✓ Cancelación gratis hasta 48h antes · valoración 5,0 ★ en Google',
         slotsLeft: (n) => `⏳ Últimos ${n} horarios disponibles para este día`,
-        orWa: '¿Prefieres reservar por WhatsApp? Respondemos en minutos.',
+        orWa: '¿Prefieres reservar por WhatsApp? Escribe directamente a Susane.',
+        payNote: 'A continuación: página segura de Stripe para pagar con tarjeta. El total es para todo el grupo, sin cargos extra.',
+        rated: '5,0 ★ en Google',
+        dialPh: 'Prefijo',
+        dialOther: 'Otro (escríbelo con +)',
+        dialError: 'Escribe el número completo, empezando por + y el prefijo del país.',
+        resumeNote: 'Tus datos se han guardado. Revísalos y continúa cuando quieras.',
+        slotGone: 'Ese horario ya no está disponible. Elige otro, tus datos siguen guardados.',
+        waMsgFull: (tour, date, pax) => `¡Hola! En la web ya no quedan horarios para el tour ${tour} el ${date}, ${pax} persona(s). ¿Hay otra opción?`,
         waCta: 'Reservar por WhatsApp',
         waMsg: (tour, date, time, pax) => `¡Hola! Me gustaría reservar el tour ${tour} para el ${date} a las ${time}, ${pax} persona(s). ¿Pueden confirmar la disponibilidad?`,
         subtotal: 'Subtotal', totalDue: 'Total a pagar',
@@ -355,17 +376,24 @@ const I18N = {
         multiTuk: (n, t) => `Per ${n} passeggeri servono ${t} tuk-tuk — il prezzo viene calcolato automaticamente.`,
         cont: 'Continua', checkoutTitle: 'Completa la Prenotazione',
         name: 'Nome', surname: 'Cognome', email: 'Email', phone: 'Cellulare', country: 'Paese',
-        namePh: 'Nome', surnamePh: 'Cognome', emailPh: 'email@esempio.com', phonePh: '+39 3XX XXX XXXX',
-        selectCountry: 'Seleziona il paese', other: 'Altro',
+        namePh: 'Nome', surnamePh: 'Cognome', emailPh: 'email@esempio.com',
         tourLang: 'Lingua del tour',
         pickup: 'Dove ti veniamo a prendere?', optional: 'facoltativo', pickupOpts: { hotel: 'Hotel o alloggio a Lisbona', cruise: 'Terminal crociere', hardrock: 'Hard Rock Café (Av. da Liberdade)', later: 'Da concordare su WhatsApp' }, pickupDetailPh: 'Nome dell’hotel o indirizzo', pickupHint: 'Ritiro gratuito. Susane conferma il punto esatto su WhatsApp.',
         countries: { PT: 'Portogallo', BR: 'Brasile', US: 'Stati Uniti', GB: 'Regno Unito', FR: 'Francia', DE: 'Germania', ES: 'Spagna', IT: 'Italia', NL: 'Paesi Bassi' },
         terms: 'Accetto i termini della prenotazione e la politica di cancellazione gratuita fino a 48h prima.',
-        confirm: 'CONFERMA PRENOTAZIONE', processing: 'Elaborazione...',
+        confirm: 'CONTINUA AL PAGAMENTO', processing: 'Elaborazione...',
         secure: 'Prenotazione sicura · Cancellazione gratuita fino a 48h prima',
         dateReassure: '✓ Cancellazione gratis fino a 48h prima · valutazione 5,0 ★ su Google',
         slotsLeft: (n) => `⏳ Ultimi ${n} orari disponibili per questo giorno`,
-        orWa: 'Preferisci prenotare su WhatsApp? Rispondiamo in pochi minuti.',
+        orWa: 'Preferisci prenotare su WhatsApp? Scrivi direttamente a Susane.',
+        payNote: 'Poi: pagina sicura di Stripe per pagare con carta. Il totale è per tutto il gruppo, senza costi extra.',
+        rated: '5,0 ★ su Google',
+        dialPh: 'Prefisso',
+        dialOther: 'Altro (scrivilo con +)',
+        dialError: 'Scrivi il numero completo, iniziando con + e il prefisso del paese.',
+        resumeNote: 'I tuoi dati sono salvati. Controllali e continua quando vuoi.',
+        slotGone: 'Quell’orario non è più disponibile. Scegline un altro, i tuoi dati sono ancora salvati.',
+        waMsgFull: (tour, date, pax) => `Ciao! Sul sito non ci sono più orari per il tour ${tour} il ${date}, ${pax} persona/e. C'è un'altra possibilità?`,
         waCta: 'Prenota su WhatsApp',
         waMsg: (tour, date, time, pax) => `Ciao! Vorrei prenotare il tour ${tour} per il ${date} alle ${time}, ${pax} persona/e. Potete confermare la disponibilità?`,
         subtotal: 'Subtotale', totalDue: 'Totale dovuto',
@@ -397,17 +425,24 @@ const I18N = {
         multiTuk: (n, t) => `Pour ${n} passagers, ${t} tuk-tuks sont nécessaires — le prix est calculé automatiquement.`,
         cont: 'Continuer', checkoutTitle: 'Finaliser la Réservation',
         name: 'Prénom', surname: 'Nom', email: 'Email', phone: 'Portable', country: 'Pays',
-        namePh: 'Prénom', surnamePh: 'Nom', emailPh: 'email@exemple.com', phonePh: '+33 6 XX XX XX XX',
-        selectCountry: 'Sélectionner le pays', other: 'Autre',
+        namePh: 'Prénom', surnamePh: 'Nom', emailPh: 'email@exemple.com',
         tourLang: 'Langue du tour',
         pickup: 'Où venons-nous vous chercher ?', optional: 'facultatif', pickupOpts: { hotel: 'Hôtel ou logement à Lisbonne', cruise: 'Terminal de croisière', hardrock: 'Hard Rock Café (Av. da Liberdade)', later: 'À convenir sur WhatsApp' }, pickupDetailPh: 'Nom de l’hôtel ou adresse', pickupHint: 'Prise en charge gratuite. Susane confirme le point exact sur WhatsApp.',
         countries: { PT: 'Portugal', BR: 'Brésil', US: 'États-Unis', GB: 'Royaume-Uni', FR: 'France', DE: 'Allemagne', ES: 'Espagne', IT: 'Italie', NL: 'Pays-Bas' },
         terms: 'J\'accepte les conditions de réservation et la politique d\'annulation gratuite jusqu\'à 48h avant.',
-        confirm: 'CONFIRMER LA RÉSERVATION', processing: 'Traitement...',
+        confirm: 'CONTINUER VERS LE PAIEMENT', processing: 'Traitement...',
         secure: 'Réservation sécurisée · Annulation gratuite jusqu\'à 48h avant',
         dateReassure: '✓ Annulation gratuite jusqu\'à 48h avant · note 5,0 ★ sur Google',
         slotsLeft: (n) => `⏳ Derniers ${n} créneaux disponibles pour ce jour`,
-        orWa: 'Vous préférez réserver via WhatsApp ? Nous répondons en quelques minutes.',
+        orWa: 'Vous préférez réserver via WhatsApp ? Écrivez directement à Susane.',
+        payNote: 'Ensuite : page sécurisée de Stripe pour payer par carte. Le total est pour tout le groupe, sans frais supplémentaires.',
+        rated: '5,0 ★ sur Google',
+        dialPh: 'Indicatif',
+        dialOther: 'Autre (à saisir avec +)',
+        dialError: 'Saisissez le numéro complet, en commençant par + et l’indicatif du pays.',
+        resumeNote: 'Vos informations sont enregistrées. Vérifiez-les et continuez quand vous voulez.',
+        slotGone: 'Cet horaire n’est plus disponible. Choisissez-en un autre, vos informations restent enregistrées.',
+        waMsgFull: (tour, date, pax) => `Bonjour ! Le site n'affiche plus d'horaires pour la balade ${tour} le ${date}, ${pax} personne(s). Y a-t-il une autre possibilité ?`,
         waCta: 'Réserver via WhatsApp',
         waMsg: (tour, date, time, pax) => `Bonjour ! Je souhaite réserver le tour ${tour} pour le ${date} à ${time}, ${pax} personne(s). Pouvez-vous confirmer la disponibilité ?`,
         subtotal: 'Sous-total', totalDue: 'Total à payer',
@@ -455,6 +490,43 @@ const TOUR_LANGUAGES = [
 ];
 // Só aparece com o interruptor ligado em js/payments-config.js (tourLanguage).
 const tourLangEnabled = () => !!(window.LISBONTUK_PAYMENTS && window.LISBONTUK_PAYMENTS.tourLanguage);
+
+// Indicativos telefónicos dos países de onde vêm mais visitantes. O nome vem do browser
+// (Intl.DisplayNames), já na língua da página; o país segue com a reserva como antes.
+const DIAL_CODES = [
+    ['PT', '351'], ['US', '1'], ['GB', '44'], ['BR', '55'], ['FR', '33'], ['ES', '34'], ['DE', '49'], ['IT', '39'],
+    ['AT', '43'], ['AU', '61'], ['BE', '32'], ['CA', '1'], ['CH', '41'], ['CZ', '420'], ['DK', '45'], ['FI', '358'],
+    ['GR', '30'], ['HU', '36'], ['IE', '353'], ['IL', '972'], ['IN', '91'], ['JP', '81'], ['LU', '352'], ['MX', '52'],
+    ['NL', '31'], ['NO', '47'], ['NZ', '64'], ['PL', '48'], ['RO', '40'], ['SE', '46'], ['TR', '90'], ['ZA', '27'],
+];
+const countryLabel = (code) => {
+    if (T.countries[code]) return T.countries[code];
+    try { return new Intl.DisplayNames([SITE_LANG], { type: 'region' }).of(code) || code; } catch (_) { return code; }
+};
+// País provável do visitante, pela região do browser. "en-US" é a língua por omissão de muitos
+// computadores fora dos EUA: só conta com fuso horário americano. Na dúvida fica por escolher,
+// porque um indicativo errado deixa a Susane sem forma de contactar o cliente.
+const guessCountry = () => {
+    try {
+        const region = ((navigator.languages && navigator.languages[0]) || navigator.language || '').split('-')[1];
+        if (!region || !DIAL_CODES.some(([c]) => c === region.toUpperCase())) return '';
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        if (region.toUpperCase() === 'US' && !/^(America|US)\/|^Pacific\/Honolulu/.test(tz)) return '';
+        return region.toUpperCase();
+    } catch (_) { return ''; }
+};
+
+// Reserva por acabar: guardada só neste separador quando o cliente segue para a Stripe,
+// para não ter de recomeçar se voltar atrás. A página de confirmação apaga-a.
+const RESUME_KEY = 'ltuk_resume';
+const RESUME_MAX_MS = 60 * 60 * 1000;
+const readResume = () => {
+    try {
+        const d = JSON.parse(sessionStorage.getItem(RESUME_KEY));
+        return d && TOUR_DATA[d.tourId] && Date.now() - d.ts < RESUME_MAX_MS ? d : null;
+    } catch (_) { return null; }
+};
+const clearResume = () => { try { sessionStorage.removeItem(RESUME_KEY); } catch (_) { /* sem armazenamento */ } };
 
 // Mantidos por compatibilidade com código antigo
 const MONTH_NAMES_PT = T.months;
@@ -817,6 +889,43 @@ document.addEventListener('DOMContentLoaded', () => {
         badge.appendChild(pp);
     });
 
+    // O mesmo nas páginas de tour: barra fixa do telemóvel e cartão lateral.
+    const tdBookBtn = document.querySelector('.td-mobile-cta [onclick*="openBookingOverlay"]');
+    const tdMatch = tdBookBtn && /openBookingOverlay\('([^']+)'\)/.exec(tdBookBtn.getAttribute('onclick'));
+    const tdTour = tdMatch && TOUR_DATA[tdMatch[1]];
+    if (tdTour) {
+        const base = tdTour.isALaCarte ? tdTour.durationOptions[0].price : tdTour.basePrice;
+        document.querySelectorAll('.td-mobile-cta-price, .td-checkout-price-row').forEach((row) => {
+            const pp = document.createElement('span');
+            pp.className = 'td-price-pp';
+            pp.textContent = T.ppLine(Math.round(base / 2), Math.round(base / 5));
+            row.appendChild(pp);
+        });
+    }
+
+    // ─── 5b3. "English" no cabeçalho do telemóvel ──────────
+    // As línguas estavam só dentro do menu. Se o browser do visitante está noutra língua, mostra-se
+    // a versão certa ao lado do ☰ (inglês para quem fala uma língua que o site não tem).
+    (function suggestLanguage() {
+        const NAMES = { pt: 'Português', en: 'English', es: 'Español', it: 'Italiano', fr: 'Français' };
+        const prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''])
+            .map((l) => l.slice(0, 2).toLowerCase());
+        if (!prefs[0] || prefs[0] === SITE_LANG) return;
+        const target = prefs.find((l) => NAMES[l]) || 'en';
+        if (target === SITE_LANG) return;
+        const alt = document.querySelector(`link[rel="alternate"][hreflang^="${target}"]`);
+        const burger = document.getElementById('menu-toggle-btn');
+        if (!alt || !burger) return;
+        const a = document.createElement('a');
+        a.className = 'lang-suggest';
+        a.lang = target;
+        a.hreflang = target;
+        a.href = new URL(alt.href).pathname + window.location.search; // mantém gclid/utm
+        a.textContent = NAMES[target];
+        a.addEventListener('click', () => trackEvent('language_switch', { from: SITE_LANG, to: target }));
+        burger.parentNode.insertBefore(a, burger);
+    })();
+
     // ─── 5c. Quick Tour Picker (aberto pelo CTA sticky mobile) ──
     const QUICK_PICKER_ORDER = ['a-la-carte', 'lisboa-autentica', 'belem', 'half-day', 'centro-historico', 'miradouros', 'full-lisboa'];
     const quickPickerOverlay = document.getElementById('quick-picker-overlay');
@@ -981,6 +1090,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 .then((r) => r.json())
                 .then((data) => {
                     state.busyByDate[date] = Array.isArray(data && data.busy) ? data.busy : [];
+                    // Reserva retomada: a hora pode ter sido ocupada entretanto.
+                    const hours = state.selectedDuration ? state.selectedDuration.hours : state.tourData.durationHours;
+                    if (state.selectedDate === date && state.selectedTime && !generateTimeSlots(hours).includes(state.selectedTime)) {
+                        state.selectedTime = null;
+                        state.checkoutOpen = false;
+                        state.slotGone = true;
+                    }
                     if (state.selectedDate === date) renderSteps();
                 })
                 .catch(() => {
@@ -1064,6 +1180,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 state.passengers,
             ));
             const waNudgeLink = `https://wa.me/351966697738?text=${waMsg}`;
+            const waFullLink = `https://wa.me/351966697738?text=${encodeURIComponent(T.waMsgFull(
+                tourName(state.tourId), state.selectedDate ? formatDatePT(state.selectedDate) : '—', state.passengers))}`;
 
             let html = '';
 
@@ -1119,7 +1237,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (availLoading) {
                 timeInner = `<p class="booking-slots-loading">${T.loadingSlots}</p>`;
             } else if (!timeDisabled && currentDurationHours > 0 && timeSlotsArr.length === 0) {
-                timeInner = `<p class="booking-no-slots">${isToday ? T.noSlotsToday : T.noSlotsDay}</p>`;
+                timeInner = `<div class="booking-no-slots"><p>${isToday ? T.noSlotsToday : T.noSlotsDay}</p>
+                    <a href="${waFullLink}" target="_blank" rel="noopener noreferrer" class="booking-wa-nudge-btn track-whatsapp-click">WhatsApp</a></div>`;
             } else {
                 timeInner = timeSlotsArr.map(t => `
                         <button class="booking-time-pill ${state.selectedTime === t ? 'selected' : ''}" data-time="${t}">${t}</button>
@@ -1134,6 +1253,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         ${state.selectedTime ? `<div class="booking-step-sublabel">✓ ${state.selectedTime}</div>` : ''}
                     </div>
                 </div>
+                ${state.slotGone ? `<p class="booking-resume-note" role="status">${T.slotGone}</p>` : ''}
                 <div class="booking-time-grid" id="booking-time-grid">
                     ${timeInner}
                 </div>
@@ -1175,6 +1295,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const checkoutShown = state.checkoutOpen && !checkoutHidden;
             // Quem vem da página do terminal de cruzeiros já tem a recolha pré-escolhida
             const defaultPickup = /cruise-port/.test(location.pathname) ? 'cruise' : 'hotel';
+            const guessedCountry = guessCountry();
             // Língua do tour: a escolhida antes (sobrevive a re-renders) ou a do site
             const tourLang = state.tourLang
                 || (TOUR_LANGUAGES.some(([c]) => c === SITE_LANG) ? SITE_LANG : 'en');
@@ -1188,12 +1309,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <div class="booking-checkout-grid">
                     <form class="booking-checkout-form" id="booking-checkout-form" novalidate>
-                        ${tourLangEnabled() ? `<fieldset class="booking-tour-lang">
-                            <legend>${T.tourLang}</legend>
-                            <div class="booking-tour-lang-options">
-                                ${TOUR_LANGUAGES.map(([code, label]) => `<label class="booking-lang-pill"><input type="radio" name="bk-tour-lang" value="${code}"${code === tourLang ? ' checked' : ''}><span lang="${code}">${label}</span></label>`).join('')}
+                        ${state.resumed ? `<p class="booking-resume-note" role="status">${T.resumeNote}</p>` : ''}
+                        <div class="booking-recap">
+                            <div>
+                                <strong>${tourName(state.tourId)}</strong>
+                                <span>${[state.selectedDate ? formatDatePT(state.selectedDate) : '', state.selectedTime || '', currentDurationHours ? fmtHoursShort(currentDurationHours) : ''].filter(Boolean).join(' · ')}</span>
+                                <span>${state.passengers} ${state.passengers === 1 ? T.passenger1 : T.passengerN}${tukCount > 1 ? ` · ${tukCount} tuk-tuks` : ''}</span>
                             </div>
-                        </fieldset>` : ''}
+                            <div class="booking-recap-total">€${totalPrice}</div>
+                        </div>
                         <div class="booking-checkout-row">
                             <div>
                                 <label for="bk-name">${T.name} <span class="required">*</span></label>
@@ -1210,7 +1334,14 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                         <div>
                             <label for="bk-phone">${T.phone} <span class="required">*</span></label>
-                            <input type="tel" id="bk-phone" placeholder="${T.phonePh}" required autocomplete="tel">
+                            <div class="booking-phone-row">
+                                <select id="bk-country" aria-label="${T.country}" required>
+                                    <option value="">${T.dialPh}</option>
+                                    ${DIAL_CODES.map(([c, d]) => `<option value="${c}"${c === guessedCountry ? ' selected' : ''}>+${d} ${countryLabel(c)}</option>`).join('')}
+                                    <option value="OTHER">${T.dialOther}</option>
+                                </select>
+                                <input type="tel" id="bk-phone" required autocomplete="tel">
+                            </div>
                         </div>
                         <div class="booking-pickup">
                             <label for="bk-pickup">${T.pickup} <span class="booking-optional">(${T.optional})</span></label>
@@ -1220,14 +1351,12 @@ document.addEventListener('DOMContentLoaded', () => {
                             <input type="text" id="bk-pickup-detail" placeholder="${T.pickupDetailPh}" maxlength="200" autocomplete="off"${defaultPickup === 'hotel' ? '' : ' hidden'}>
                             <p class="booking-pickup-hint">${T.pickupHint}</p>
                         </div>
-                        <div>
-                            <label for="bk-country">${T.country}</label>
-                            <select id="bk-country">
-                                <option value="">${T.selectCountry}</option>
-                                ${Object.entries(T.countries).map(([code, label]) => `<option value="${code}">${label}</option>`).join('')}
-                                <option value="OTHER">${T.other}</option>
+                        ${tourLangEnabled() ? `<div>
+                            <label for="bk-tour-lang">${T.tourLang}</label>
+                            <select id="bk-tour-lang">
+                                ${TOUR_LANGUAGES.map(([code, label]) => `<option value="${code}" lang="${code}"${code === tourLang ? ' selected' : ''}>${label}</option>`).join('')}
                             </select>
-                        </div>
+                        </div>` : ''}
                         <label class="booking-checkout-terms" for="bk-terms">
                             <input type="checkbox" id="bk-terms" required>
                             <span>${T.terms}</span>
@@ -1242,6 +1371,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                             ${T.secure}
                         </p>
+                        <p class="booking-pay-note">${T.payNote} ${T.rated}.</p>
                         <div class="booking-wa-nudge">
                             <span class="booking-wa-nudge-text">${T.orWa}</span>
                             <a href="${waNudgeLink}" target="_blank" rel="noopener noreferrer" class="booking-wa-nudge-btn track-whatsapp-click">
@@ -1410,6 +1540,7 @@ document.addEventListener('DOMContentLoaded', () => {
             overlayBody.querySelectorAll('.calendar-day:not(.disabled):not(.empty)').forEach(day => {
                 day.addEventListener('click', () => {
                     state.selectedDate = day.dataset.date;
+                    state.slotGone = false;
                     state.selectedTime = null; // Reset time when date changes
                     state.checkoutOpen = false; // volta a pedir "Continuar" (os dados ficam guardados)
                     fetchAvailability(state.selectedDate); // busca horários ocupados
@@ -1426,6 +1557,7 @@ document.addEventListener('DOMContentLoaded', () => {
             overlayBody.querySelectorAll('.booking-time-pill').forEach(pill => {
                 pill.addEventListener('click', () => {
                     state.selectedTime = pill.dataset.time;
+                    state.slotGone = false;
                     renderSteps();
                     setTimeout(() => {
                         const paxStep = document.getElementById('booking-step-pax');
@@ -1474,13 +1606,37 @@ document.addEventListener('DOMContentLoaded', () => {
             // Local de recolha: o campo de texto só aparece para "hotel"
             const pickupSel = overlayBody.querySelector('#bk-pickup');
             // Língua do tour: guardar no estado para não se perder se o passo voltar a ser desenhado
-            overlayBody.querySelectorAll('input[name="bk-tour-lang"]').forEach(r => {
-                r.addEventListener('change', () => { if (r.checked) state.tourLang = r.value; });
-            });
-            const tourLangValue = () => {
-                const r = overlayBody.querySelector('input[name="bk-tour-lang"]:checked');
-                return r ? r.value : SITE_LANG;
+            const tourLangSel = overlayBody.querySelector('#bk-tour-lang');
+            if (tourLangSel) tourLangSel.addEventListener('change', () => { state.tourLang = tourLangSel.value; });
+            const tourLangValue = () => (tourLangSel ? tourLangSel.value : SITE_LANG);
+            // Telemóvel: indicativo à parte. Se o preenchimento automático (ou o cliente) escrever o
+            // número já com +, o indicativo acompanha e o número segue tal como foi escrito.
+            const dialSel = overlayBody.querySelector('#bk-country');
+            const phoneInput = overlayBody.querySelector('#bk-phone');
+            const phoneIntl = () => phoneInput.value.trim().replace(/^00/, '+');
+            const checkPhone = () => {
+                phoneInput.setCustomValidity(phoneInput.value && dialSel.value === 'OTHER' && !phoneIntl().startsWith('+') ? T.dialError : '');
             };
+            const phoneFull = () => {
+                const raw = phoneIntl();
+                const dial = (DIAL_CODES.find(([c]) => c === dialSel.value) || [])[1];
+                if (raw.startsWith('+') || !dial) return raw;
+                // O 0 inicial só se marca dentro do país (07… no Reino Unido, 0151… na Alemanha); em Itália faz parte do número.
+                return `+${dial} ${dialSel.value === 'IT' ? raw : raw.replace(/^0/, '')}`;
+            };
+            if (dialSel && phoneInput) {
+                phoneInput.addEventListener('input', () => {
+                    const digits = phoneIntl().startsWith('+') ? phoneIntl().replace(/\D/g, '') : '';
+                    if (digits) {
+                        const current = (DIAL_CODES.find(([c]) => c === dialSel.value) || [])[1];
+                        const match = DIAL_CODES.filter(([, d]) => digits.startsWith(d)).sort((x, y) => y[1].length - x[1].length)[0];
+                        if (match && match[1] !== current) dialSel.value = match[0];
+                        else if (!match && digits.length > 3) dialSel.value = 'OTHER';
+                    }
+                    checkPhone();
+                });
+                dialSel.addEventListener('change', checkPhone);
+            }
             const pickupDetail = overlayBody.querySelector('#bk-pickup-detail');
             if (pickupSel && pickupDetail) {
                 pickupSel.addEventListener('change', () => { pickupDetail.hidden = pickupSel.value !== 'hotel'; });
@@ -1495,6 +1651,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (form) {
                 form.addEventListener('submit', async (e) => {
                     e.preventDefault();
+                    checkPhone();
                     if (!form.checkValidity()) { form.reportValidity(); return; }
 
                     const submitText = document.getElementById('bk-submit-text');
@@ -1511,7 +1668,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         name: document.getElementById('bk-name').value,
                         surname: document.getElementById('bk-surname').value,
                         email: document.getElementById('bk-email').value,
-                        phone: document.getElementById('bk-phone').value,
+                        phone: phoneFull(),
                         country: document.getElementById('bk-country').value,
                         pickup: pickupText(),
                     };
@@ -1539,7 +1696,19 @@ document.addEventListener('DOMContentLoaded', () => {
                                 }),
                             });
                             const data = await res.json().catch(() => null); // 502/504 vêm em HTML
-                            if (data && data.url) { window.location.href = data.url; return; }
+                            if (data && data.url) {
+                                saveFormDraft();
+                                try {
+                                    sessionStorage.setItem(RESUME_KEY, JSON.stringify({
+                                        ts: Date.now(), path: window.location.pathname, tourId: state.tourId,
+                                        duration: state.selectedDuration, date: state.selectedDate, time: state.selectedTime,
+                                        passengers: state.passengers, tourLang: tourLangValue(), form: state.form,
+                                    }));
+                                } catch (_) { /* sem armazenamento: segue para o pagamento na mesma */ }
+                                trackEvent('checkout_redirect', { currency: 'EUR', value: totalPrice, items: [{ item_id: state.tourId, item_name: tour.name }] });
+                                window.location.href = data.url;
+                                return;
+                            }
                             throw new Error((data && data.error) || `HTTP ${res.status}`);
                         } catch (err) {
                             // O texto do servidor é técnico e em PT: fica na consola; o cliente vê a mensagem traduzida.
@@ -1577,9 +1746,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         };
 
-        const open = (tourId) => {
+        const open = (tourId, resume) => {
             const tour = TOUR_DATA[tourId];
             if (!tour) return;
+            // Quem fecha e abre outro tour para comparar não volta a escrever os dados.
+            saveFormDraft();
+            const keep = { form: { ...state.form, terms: false }, passengers: state.passengers, tourLang: state.tourLang };
 
             state = {
                 tourId,
@@ -1587,14 +1759,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 selectedDuration: null,
                 selectedDate: null,
                 selectedTime: null,
-                passengers: 2,
+                passengers: keep.passengers,
                 calendarMonth: new Date().getMonth(),
                 calendarYear: new Date().getFullYear(),
                 busyByDate: {},
-                tourLang: null,
+                tourLang: keep.tourLang,
                 checkoutOpen: false,
-                form: {},
+                slotGone: false,
+                resumed: false,
+                form: keep.form,
             };
+            if (resume) {
+                const [ry, rm] = resume.date.split('-').map(Number);
+                Object.assign(state, {
+                    selectedDuration: resume.duration, selectedDate: resume.date, selectedTime: resume.time,
+                    passengers: resume.passengers, tourLang: resume.tourLang, form: resume.form || {},
+                    calendarYear: ry, calendarMonth: rm - 1, checkoutOpen: true, resumed: true,
+                });
+                fetchAvailability(resume.date);
+            }
 
             // Dia escolhido no calendário de disponibilidade da home (bug: perdia-se).
             const pending = window._pendingBookingDate;
@@ -1615,7 +1798,23 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.style.overflow = 'hidden';
             overlay.scrollTo(0, 0);
             overlay.focus({ preventScroll: true });
+            if (resume) {
+                const step = document.getElementById('booking-step-checkout');
+                if (step) step.scrollIntoView({ block: 'start' });
+            }
         };
+
+        // Voltar da Stripe com o botão "retroceder" repõe a página tal como estava, com o botão
+        // preso em "A processar…". Volta ao normal, com os dados no sítio.
+        window.addEventListener('pageshow', (e) => {
+            if (!e.persisted) return;
+            clearResume();
+            const btn = document.getElementById('bk-submit-btn');
+            if (!btn) return;
+            btn.disabled = false;
+            document.getElementById('bk-submit-text').classList.remove('hidden');
+            document.getElementById('bk-submit-loading').classList.add('hidden');
+        });
 
         const close = () => {
             overlay.classList.remove('open');
@@ -1645,6 +1844,23 @@ document.addEventListener('DOMContentLoaded', () => {
     })();
 
     window._bookingOverlay = BookingOverlay;
+
+    // ─── 6b. Retomar a reserva depois de sair da Stripe sem pagar ──
+    // A Stripe devolve sempre à home portuguesa (/index.html#passeios), qualquer que seja a língua:
+    // daí segue-se para a página onde a reserva começou, com tudo preenchido.
+    (function resumeBooking() {
+        const saved = readResume();
+        if (!saved) return;
+        const norm = (p) => p.replace(/index\.html$/, '');
+        const here = norm(window.location.pathname);
+        if (here !== norm(saved.path)) {
+            if (here === '/' && window.location.hash === '#passeios') window.location.replace(saved.path);
+            return;
+        }
+        clearResume();
+        BookingOverlay.open(saved.tourId, saved);
+        trackEvent('checkout_resume', { items: [{ item_id: saved.tourId, item_name: TOUR_DATA[saved.tourId].name }] });
+    })();
 
     // ─── 8. Old OTA Engine (kept for compatibility, section hidden via CSS) ──
     // The old booking engine code for #reserva is preserved but the section is hidden.

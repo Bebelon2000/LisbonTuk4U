@@ -127,7 +127,7 @@
 /* ── Main Layout (2-col on desktop) ─────────────────────── */
 .td-layout {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     max-width: 1200px;
     margin: 0 auto;
@@ -512,7 +512,7 @@
     .td-thumb { width: 110px; height: 75px; border-radius: 10px; }
 
     .td-layout {
-        grid-template-columns: 1fr 380px;
+        grid-template-columns: minmax(0, 1fr) 380px;
         padding-bottom: 3rem;
     }
     .td-checkout-sidebar {
@@ -647,3 +647,67 @@
 .td-port .td-related-card-price small { font-size: 0.75rem; font-weight: 500; color: var(--color-text-light); }
 .td-port .td-faq { margin-top: 2rem; }
 .td-port .td-hero-img, .td-hero-img[src*="tour-cruise-port"] { object-position: center 18%; }
+
+/* ── Avaliações do Google (geradas por tools/geo_enrich.py) ── */
+.td-hero-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    margin-top: 0.35rem;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.45);
+    text-underline-offset: 4px;
+}
+.td-hero-rating .td-stars, .td-reviews .td-stars { color: #F6B73C; letter-spacing: 1px; }
+.td-reviews { margin: 0 0 1.75rem; scroll-margin-top: 90px; min-width: 0; }
+.td-reviews-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--color-primary-dark);
+    margin-bottom: 0.75rem;
+}
+.td-reviews-row {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    gap: 0.85rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0.25rem 0.1rem 0.9rem;
+}
+.td-review {
+    margin: 0;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-bg-white);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.td-review blockquote {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--color-text-dark);
+    display: -webkit-box;
+    -webkit-line-clamp: 6;
+    line-clamp: 6;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.td-review figcaption { margin-top: auto; font-size: 0.85rem; color: var(--color-text-light); }
+.td-review figcaption strong { color: var(--color-primary-dark); }
+.td-reviews-all { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--color-primary); }
+.td-price-pp { font-size: 0.78rem; font-weight: 600; color: var(--color-text-light); }
+.td-checkout-price-row { flex-wrap: wrap; }
+.td-checkout-price-row .td-price-pp { flex-basis: 100%; font-size: 0.88rem; }
+@media (min-width: 768px) {
+    .td-reviews-row { grid-auto-columns: calc((100% - 0.85rem) / 2); }
+}

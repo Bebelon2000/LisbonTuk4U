@@ -70,7 +70,7 @@
     <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
     
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="../index.css?v=4.21.0">
+    <link rel="stylesheet" href="../index.css?v=4.22.0">
 
     <!-- Schema.org JSON-LD (LocalBusiness & TouristAttraction) -->
     <script type="application/ld+json">
@@ -192,10 +192,14 @@
     <div class="drawer-overlay" id="drawer-overlay"></div>
     <main id="contact-page">
         <section class="page-hero">
-            <h1 class="section-title">Book Your Adventure</h1>
-            <p class="section-subtitle">Send a direct message to Susane and book your preferred date.</p>
+            <h1 class="section-title">Talk to Susane</h1>
+            <p class="section-subtitle">Write to her here, or book online right now with the date and time you want.</p>
         </section>
         <section class="section-container" style="padding-top: 2rem;">
+            <div class="contact-shortcuts">
+                <a href="index.html?openPicker=1#passeios" class="btn btn-primary">See tours and book online</a>
+                <a href="https://wa.me/351966697738" target="_blank" rel="noopener noreferrer" class="btn btn-secondary track-whatsapp-click">Chat on WhatsApp</a>
+            </div>
             <div class="booking-form-wrapper" style="margin-bottom: 4rem;">
                 <form class="booking-form" id="booking-form">
                     <div class="form-group">
@@ -210,7 +214,7 @@
                         <label for="form-message">Message (optional)</label>
                         <textarea id="form-message" rows="4" placeholder="Tell us a bit about the tour you're looking for..."></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-block" id="form-submit-btn">Send Request</button>
+                    <button type="submit" class="btn btn-primary btn-block" id="form-submit-btn">Send message</button>
                 </form>
             </div>
             
@@ -303,6 +307,6 @@
 
     <!-- JavaScript -->
     <script src="../js/payments-config.js?v=1.1.0"></script>
-    <script src="../js/main.js?v=3.25.0"></script>
+    <script src="../js/main.js?v=3.26.0"></script>
 </body>
 </html>
