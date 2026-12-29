@@ -36,7 +36,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="index.css?v=4.21.0">
+    <link rel="stylesheet" href="index.css?v=4.22.0">
 
     <style>
         .confirm-wrap {
@@ -174,6 +174,9 @@
           if (home) home.setAttribute("href", lang + "/index.html");
         }
       })();
+
+      // Reserva feita: apaga o rascunho guardado antes de ir para a Stripe (js/main.js, RESUME_KEY).
+      try { sessionStorage.removeItem('ltuk_resume'); } catch (e) { /* sem armazenamento */ }
 
       // GA4 purchase: regista a conversão (reserva paga) com o valor real.
       // Busca o resumo NÃO-SENSÍVEL da sessão (só valor/tour) ao servidor.

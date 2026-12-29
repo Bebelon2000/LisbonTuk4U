@@ -66,7 +66,7 @@
     <link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="../index.css?v=4.21.0">
+    <link rel="stylesheet" href="../index.css?v=4.22.0">
 
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json">
@@ -716,35 +716,13 @@
         </section>
 
         <!-- ═══════════════════════════════════════════════════════
-             DISPONIBILIDADE EM TEMPO REAL
-        ═══════════════════════════════════════════════════════ -->
-        <section id="disponibilidade" class="section-container availability-section" data-i18n-none>
-            <span class="section-eyebrow">Disponibilità in tempo reale</span>
-            <h2 class="section-title">Posti disponibili nei prossimi giorni</h2>
-            <p class="section-subtitle">Calcolata in base alle prenotazioni già confermate — senza bisogno di chiedere.</p>
-            <div class="avail-cal" id="avail-cal" aria-live="polite">
-                <div class="avail-day avail-day--skeleton"></div>
-                <div class="avail-day avail-day--skeleton"></div>
-                <div class="avail-day avail-day--skeleton"></div>
-                <div class="avail-day avail-day--skeleton"></div>
-                <div class="avail-day avail-day--skeleton"></div>
-            </div>
-            <div class="avail-legend" id="avail-legend" hidden>
-                <span class="avail-legend-item"><span class="avail-dot avail-dot--ok"></span>Disponibile</span>
-                <span class="avail-legend-item"><span class="avail-dot avail-dot--low"></span>Pochi posti</span>
-                <span class="avail-legend-item"><span class="avail-dot avail-dot--full"></span>Al completo</span>
-            </div>
-        </section>
-
-
-        <!-- ═══════════════════════════════════════════════════════
              REVIEWS SECTION
         ═══════════════════════════════════════════════════════ -->
         <section id="reviews" class="section-container reviews-section">
             <div class="reviews-header">
                 <span class="section-eyebrow">Prova sociale</span>
                 <h2 class="section-title">Cosa dicono i nostri clienti</h2>
-                <p class="section-subtitle">Recensioni reali su Google, sincronizzate automaticamente — niente di inventato.</p>
+                <p class="section-subtitle">Recensioni reali dei clienti, pubblicate su Google.</p>
             </div>
 
             <!-- Avaliações REAIS do Google (Places API via Supabase) -->
@@ -873,6 +851,28 @@
 
             <div class="reviews-actions">
                 <a href="https://search.google.com/local/reviews?placeid=ChIJeeURJo8zGQ0RWeTL8MF73v4" target="_blank" rel="noopener noreferrer" class="btn btn-secondary track-google-click">Vedi tutte su Google</a>
+            </div>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════════════════════
+             DISPONIBILIDADE EM TEMPO REAL
+        ═══════════════════════════════════════════════════════ -->
+        <section id="disponibilidade" class="section-container availability-section" data-i18n-none>
+            <span class="section-eyebrow">Disponibilità in tempo reale</span>
+            <h2 class="section-title">Posti disponibili nei prossimi giorni</h2>
+            <p class="section-subtitle">Calcolata in base alle prenotazioni già confermate — senza bisogno di chiedere.</p>
+            <div class="avail-cal" id="avail-cal" aria-live="polite">
+                <div class="avail-day avail-day--skeleton"></div>
+                <div class="avail-day avail-day--skeleton"></div>
+                <div class="avail-day avail-day--skeleton"></div>
+                <div class="avail-day avail-day--skeleton"></div>
+                <div class="avail-day avail-day--skeleton"></div>
+            </div>
+            <div class="avail-legend" id="avail-legend" hidden>
+                <span class="avail-legend-item"><span class="avail-dot avail-dot--ok"></span>Disponibile</span>
+                <span class="avail-legend-item"><span class="avail-dot avail-dot--low"></span>Pochi posti</span>
+                <span class="avail-legend-item"><span class="avail-dot avail-dot--full"></span>Al completo</span>
             </div>
         </section>
 
@@ -1121,7 +1121,7 @@
 
 
     <script src="../js/payments-config.js?v=1.1.0"></script>
-    <script src="../js/main.js?v=3.25.0"></script>
+    <script src="../js/main.js?v=3.26.0"></script>
 
 </body>
 </html>

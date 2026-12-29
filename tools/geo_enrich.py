@@ -176,9 +176,69 @@ def tour_page(lang, slug):
     return os.path.join(ROOT, rel), f"{BASE}/{'' if lang == 'pt' else lang + '/'}tours/{slug}.html"
 
 
+# Avaliacoes nas paginas de tour. O texto, a nota e o numero vem da home da mesma
+# lingua (fonte unica): mudar la e voltar a correr este script.
+REV = {
+    "pt": ("O que dizem os clientes", "avaliações no Google", "Ver todas no Google", "Avaliação no Google", "5 de 5 estrelas"),
+    "en": ("What guests say", "reviews on Google", "See all on Google", "Google review", "5 out of 5 stars"),
+    "es": ("Lo que dicen los clientes", "reseñas en Google", "Ver todas en Google", "Reseña en Google", "5 de 5 estrellas"),
+    "it": ("Cosa dicono gli ospiti", "recensioni su Google", "Vedi tutte su Google", "Recensione su Google", "5 stelle su 5"),
+    "fr": ("Ce que disent nos clients", "avis sur Google", "Voir tous les avis sur Google", "Avis sur Google", "5 étoiles sur 5"),
+}
+# Fora das paginas de tour ate o Bernardo confirmar que nao e da familia (partilha o apelido).
+REV_SKIP = {"CARLA VIAN MAZOTTI"}
+GOOGLE_URL = "https://www.google.com/maps/place/?q=place_id:ChIJeeURJo8zGQ0RWeTL8MF73v4"
+
+
+def home_reviews(lang):
+    home = open(os.path.join(ROOT, "index.html" if lang == "pt" else os.path.join(lang, "index.html")), encoding="utf-8").read()
+    rating = re.search(r'id="gr-rating">([^<]+)<', home).group(1).strip()
+    if lang == "en":
+        rating = rating.replace(",", ".")
+    count = re.search(r'id="gr-count"><strong>([^<]+)</strong>', home).group(1).strip()
+    out = []
+    for card in re.findall(r'<article class="gr-card.*?</article>', home, re.S):
+        name = re.search(r'gr-card-name">([^<]+)<', card).group(1).strip()
+        text = re.search(r'gr-card-text">(.*?)</p>', card, re.S).group(1).strip()
+        tr = re.search(r'gr-card-translated">([^<]+)<', card)
+        if name not in REV_SKIP:
+            out.append((name, text, tr.group(1).strip() if tr else ""))
+    assert len(out) >= 3, f"poucas avaliacoes na home {lang}"
+    return rating, count, out[:3]
+
+
+def add_reviews(html, lang):
+    title, count_label, see_all, source, stars_label = REV[lang]
+    rating, count, items = home_reviews(lang)
+    stars = f'<span class="td-stars" role="img" aria-label="{stars_label}">★★★★★</span>'
+    cards = "\n".join(
+        f'                    <figure class="td-review">{stars}<blockquote>{text}</blockquote>'
+        f'<figcaption><strong>{name}</strong> · {source}{" · " + tr if tr else ""}</figcaption></figure>'
+        for name, text, tr in items
+    )
+    hero = f"""<!-- REV-HERO:start --><a class="td-hero-rating" href="#td-reviews"><span class="td-stars" aria-hidden="true">★</span> {rating} · {count} {count_label}</a><!-- REV-HERO:end -->"""
+    block = f"""<!-- REV:start (gerado por tools/geo_enrich.py — nao editar a mao) -->
+            <section class="td-reviews" id="td-reviews" aria-labelledby="td-reviews-title">
+                <h2 id="td-reviews-title" class="td-reviews-title">{title}</h2>
+                <div class="td-reviews-row" tabindex="0" role="group" aria-labelledby="td-reviews-title">
+{cards}
+                </div>
+                <a class="td-reviews-all track-google-click" href="{GOOGLE_URL}" target="_blank" rel="noopener noreferrer">{see_all} →</a>
+            </section>
+            <!-- REV:end -->"""
+    html = re.sub(r"\s*<!-- REV-HERO:start.*?REV-HERO:end -->", "", html, flags=re.S)
+    html = re.sub(r"\s*<!-- REV:start.*?<!-- REV:end -->", "", html, flags=re.S)
+    html, n = re.subn(r'(<p class="td-hero-subtitle">.*?</p>)', lambda m: m.group(1) + "\n            " + hero, html, count=1, flags=re.S)
+    assert n == 1, "td-hero-subtitle nao encontrado"
+    # nas paginas de tour, antes do itinerario; na dos cruzeiros, antes do primeiro titulo
+    html, n = re.subn(r'\n\s*<(?:div class="td-accordions"|h2 class="td-port-h2")>', lambda m: "\n            " + block + "\n\n" + m.group(0).lstrip("\n"), html, count=1)
+    assert n == 1, "sitio das avaliacoes nao encontrado"
+    return html
+
+
 def enrich_tour(lang, slug):
     path, url = tour_page(lang, slug)
-    html = open(path, encoding="utf-8").read()
+    html = add_reviews(open(path, encoding="utf-8").read(), lang)
     t = T[lang]
     data = TOURS[slug]
 

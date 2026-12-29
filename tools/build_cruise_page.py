@@ -25,6 +25,7 @@ CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="cur
 import sys as _sys
 _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pricing_source import load_tours as _load_tours
+from geo_enrich import add_reviews
 _T = _load_tours()
 def _g(*slugs):
     return [(s, _T[s]["hours"], _T[s]["price"]) for s in slugs]
@@ -452,6 +453,7 @@ def build(lang):
     {clarity}
 </head>
 {body_top}{main}{footer_on}{mobile}{tail}"""
+    html = add_reviews(html, lang)  # avaliacoes da home, como nas outras paginas de tour
     open(page_path(lang), "w", encoding="utf-8", newline="\n").write(html)
 
 
