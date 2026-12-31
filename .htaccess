@@ -25,6 +25,12 @@
     RewriteCond %{REQUEST_URI} !^/\.well-known/
     RewriteRule (^|/)\. - [F,L]
 
+    # 0.2 Enderecos do site antigo que ainda aparecem nas pesquisas (davam 404/403)
+    RewriteRule ^tours(/|\.html)?$ /#passeios [R=301,NE,L]
+    RewriteRule ^(en|es|it|fr)/tours(/|\.html)?$ /$1/#passeios [R=301,NE,L]
+    RewriteRule ^tour-belem/?$ /tours/belem.html [R=301,L]
+    RewriteRule ^entour-bairro-alto-e-chiado/?$ /en/tours/half-day.html [R=301,L]
+
     # Redirect trailing slashes for subfolders if needed
     RewriteCond %{REQUEST_FILENAME} -d
     RewriteRule ^(.*[^/])$ /$1/ [R=301,L]

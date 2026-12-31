@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LisbonTuk4U - Sobre la Guía Susane</title>
+    <title>Susane, Guía Certificada de Tuk-Tuk en Lisboa | LisbonTuk4U</title>
     
     <!-- SEO Meta Tags -->
     <meta name="description" content="Conozca más sobre Susane, su guía certificada en Lisboa. Conozca su pasión por la historia de Lisboa y suba a bordo del tuk-tuk azul.">
@@ -15,13 +15,13 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="LisbonTuk4U">
     <meta property="og:url" content="https://lisbontuk4u.com/es/about.html">
-    <meta property="og:title" content="LisbonTuk4U - Sobre la Guía Susane">
+    <meta property="og:title" content="Susane, Guía Certificada de Tuk-Tuk en Lisboa | LisbonTuk4U">
     <meta property="og:description" content="Conozca más sobre Susane, su guía certificada en Lisboa. Conozca su pasión por la historia de Lisboa y suba a bordo del tuk-tuk azul.">
     <meta property="og:image" content="https://lisbontuk4u.com/assets/img/hero-main.webp">
     <meta property="og:image:alt" content="LisbonTuk4U — tuk-tuk tour in Lisbon">
     <meta property="og:locale" content="es_ES">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="LisbonTuk4U - Sobre la Guía Susane">
+    <meta name="twitter:title" content="Susane, Guía Certificada de Tuk-Tuk en Lisboa | LisbonTuk4U">
     <meta name="twitter:description" content="Conozca más sobre Susane, su guía certificada en Lisboa. Conozca su pasión por la historia de Lisboa y suba a bordo del tuk-tuk azul.">
     <meta name="twitter:image" content="https://lisbontuk4u.com/assets/img/hero-main.webp">
     
@@ -74,41 +74,35 @@
 
     <!-- Schema.org JSON-LD (LocalBusiness & TouristAttraction) -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "TravelAgency",
-          "@id": "https://lisbontuk4u.com/#agency",
-          "name": "LisbonTuk4U",
-          "description": "Passeios turísticos de tuk-tuk em Lisboa guiados pela experiente guia Susane. Descubra os segredos da cidade a bordo de um charmoso tuk-tuk azul florido.",
-          "url": "https://lisbontuk4u.com",
-          "telephone": "+351966697738",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Lisboa",
-            "addressCountry": "PT"
-          },
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": "38.71667",
-            "longitude": "-9.13333"
-          },
-          "image": "https://lisbontuk4u.com/assets/img/hero-tuk-tuk.webp",
-          "priceRange": "$$"
-        },
-        {
-          "@type": "TouristAttraction",
-          "@id": "https://lisbontuk4u.com/#attraction",
-          "name": "LisbonTuk4U Tours",
-          "description": "Visitas guiadas de tuk-tuk por Alfama, Belém, Chiado e miradouros de Lisboa. Ponto de encontro no Hard Rock Café de Lisboa ou recolha personalizada no hotel.",
-          "touristType": "Sightseeing",
-          "provider": {
-            "@id": "https://lisbontuk4u.com/#agency"
-          }
-        }
-      ]
+      "@type": "TravelAgency",
+      "@id": "https://lisbontuk4u.com/#agency",
+      "name": "LisbonTuk4U",
+      "url": "https://lisbontuk4u.com",
+      "telephone": "+351966697738"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://lisbontuk4u.com/#susane",
+      "name": "Susane",
+      "jobTitle": "Guía turística local certificada en Lisboa",
+      "worksFor": {
+        "@id": "https://lisbontuk4u.com/#agency"
+      },
+      "knowsLanguage": [
+        "pt",
+        "en",
+        "es",
+        "it",
+        "fr"
+      ],
+      "image": "https://lisbontuk4u.com/assets/img/guia-susane-mobile.webp"
     }
+  ]
+}
     </script>
     <!-- Microsoft Clarity -->
     <script type="text/javascript">
@@ -124,7 +118,7 @@
     <!-- Header / Navigation (3-Tier Structure) -->
     <header class="site-header" id="site-header">
         <div class="header-container">
-            <a href="../index.html" class="logo" id="header-logo-link">
+            <a href="index.html" class="logo" id="header-logo-link">
                 <img src="../assets/img/logo-lisbontuk4u.webp" alt="LisbonTuk4U" class="logo-img" width="436" height="281">
             </a>
             
@@ -162,7 +156,7 @@
     <!-- Mobile Nav Drawer Overlay (Thumb Friendly) -->
     <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
         <div class="drawer-header">
-            <a href="../index.html" class="logo-drawer" id="drawer-logo-link"><img src="../assets/img/logo-lisbontuk4u.webp" alt="LisbonTuk4U" class="logo-img" width="436" height="281"></a>
+            <a href="index.html" class="logo-drawer" id="drawer-logo-link"><img src="../assets/img/logo-lisbontuk4u.webp" alt="LisbonTuk4U" class="logo-img" width="436" height="281"></a>
             <button class="drawer-close" id="menu-close-btn" aria-label="Cerrar menú">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -214,7 +208,7 @@
     <footer class="site-footer">
         <div class="footer-container">
             <div class="footer-column footer-about">
-                <a href="../index.html" class="logo logo-footer"><img src="../assets/img/logo-lisbontuk4u.webp" alt="LisbonTuk4U" class="logo-img" width="436" height="281"></a>
+                <a href="index.html" class="logo logo-footer"><img src="../assets/img/logo-lisbontuk4u.webp" alt="LisbonTuk4U" class="logo-img" width="436" height="281"></a>
                 <p class="footer-desc">
                     Descubra los encantos y secretos de Lisboa a bordo de nuestro icónico tuk-tuk azul decorado con flores, guiado por Susane.
                 </p>
@@ -223,11 +217,11 @@
             <div class="footer-column">
                 <h2>Enlaces Rápidos</h2>
                 <ul class="footer-links">
-                    <li><a href="../index.html">Inicio</a></li>
-                    <li><a href="../tours.html">Paseos</a></li>
-                    <li><a href="../about.html">Sobre Susane</a></li>
-                    <li><a href="../gallery.html">Galería</a></li>
-                    <li><a href="../contact.html">Contactos</a></li>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="index.html#passeios">Paseos</a></li>
+                    <li><a href="about.html">Sobre Susane</a></li>
+                    <li><a href="gallery.html">Galería</a></li>
+                    <li><a href="contact.html">Contactos</a></li>
                 </ul>
             </div>
             
@@ -266,8 +260,7 @@
                     Google Reviews
                 </a>
                 <a href="https://www.getyourguide.com/lisbon-l42/lisbon-guided-eco-tuk-tuk-sightseeing-tour-t751717/" target="_blank" rel="noopener noreferrer" class="platform-btn gyg-btn track-gyg-click">GetYourGuide</a>
-                <a href="https://www.tripadvisor.com/Search?q=LisbonTuk4U" target="_blank" rel="noopener noreferrer" class="platform-btn ta-btn track-tripadvisor-click">TripAdvisor</a>
-                <a href="https://www.viator.com/searchResults/all?text=LisbonTuk4U" target="_blank" rel="noopener noreferrer" class="platform-btn viator-btn track-viator-click">Viator</a>
+                <a href="https://www.tripadvisor.com/Attraction_Review-g189158-d27999846-Reviews-Lisbontuk4u-Lisbon_Lisbon_District_Central_Portugal.html" target="_blank" rel="noopener noreferrer" class="platform-btn ta-btn track-tripadvisor-click">TripAdvisor</a>
             </div>
         </div>
 

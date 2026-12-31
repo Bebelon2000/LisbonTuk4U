@@ -50,7 +50,7 @@ T = {
         "q_start": "Onde começa o passeio?",
         "a_start": "A recolha no seu hotel ou alojamento em Lisboa é gratuita e a entrega no fim também. Se preferir, o ponto de encontro é junto ao Hard Rock Café, no centro de Lisboa.",
         "q_kids": "É adequado para crianças e pessoas com pouca mobilidade?",
-        "a_kids": "Sim. O tour é adequado para todas as idades: o tuk-tuk sobe as colinas de Lisboa por si, por isso anda-se muito pouco a pé. Como é privado, o ritmo e as paragens adaptam-se ao grupo.",
+        "a_kids": "O tuk-tuk sobe as colinas de Lisboa por si, por isso anda-se muito pouco a pé, e o ritmo e as paragens adaptam-se ao grupo. Se viaja com crianças pequenas ou com alguém que usa cadeira de rodas ou tem dificuldade em subir degraus, fale com a Susane pelo WhatsApp (+351 966 697 738) antes de reservar, para confirmar se o tour é adequado.",
         "q_cancel": "Posso cancelar ou mudar a data?",
         "a_cancel": "Sim. O cancelamento é gratuito até 48 horas antes do passeio. Para mudar a data, fale com a Susane pelo WhatsApp (+351 966 697 738).",
         "job": "Guia turística local certificada em Lisboa",
@@ -74,7 +74,7 @@ T = {
         "q_start": "Where does the tour start?",
         "a_start": "Pick-up and drop-off at your hotel or accommodation in Lisbon are free. If you prefer, the meeting point is next to the Hard Rock Café in central Lisbon.",
         "q_kids": "Is it suitable for children and people with limited mobility?",
-        "a_kids": "Yes. The tour suits all ages: the tuk-tuk climbs Lisbon's hills for you, so there is very little walking. Because it is private, the pace and stops adapt to your group.",
+        "a_kids": "The tuk-tuk climbs Lisbon's hills for you, so there is very little walking, and the pace and stops adapt to your group. If you are travelling with young children, or with someone who uses a wheelchair or has difficulty with steps, message Susane on WhatsApp (+351 966 697 738) before booking, so she can confirm the tour is suitable.",
         "q_cancel": "Can I cancel or change the date?",
         "a_cancel": "Yes. Cancellation is free up to 48 hours before the tour. To change the date, message Susane on WhatsApp (+351 966 697 738).",
         "job": "Certified local tour guide in Lisbon",
@@ -98,7 +98,7 @@ T = {
         "q_start": "¿Dónde empieza el tour?",
         "a_start": "La recogida y la vuelta a tu hotel o alojamiento en Lisboa son gratuitas. Si lo prefieres, el punto de encuentro está junto al Hard Rock Café, en el centro de Lisboa.",
         "q_kids": "¿Es adecuado para niños y personas con movilidad reducida?",
-        "a_kids": "Sí. El tour es apto para todas las edades: el tuk-tuk sube las colinas de Lisboa por ti, así que se camina muy poco. Al ser privado, el ritmo y las paradas se adaptan al grupo.",
+        "a_kids": "El tuk-tuk sube las colinas de Lisboa por ti, así que se camina muy poco, y el ritmo y las paradas se adaptan al grupo. Si viajas con niños pequeños o con alguien que usa silla de ruedas o tiene dificultad para subir escalones, escribe a Susane por WhatsApp (+351 966 697 738) antes de reservar, para confirmar si el tour es adecuado.",
         "q_cancel": "¿Puedo cancelar o cambiar la fecha?",
         "a_cancel": "Sí. La cancelación es gratuita hasta 48 horas antes del tour. Para cambiar la fecha, escribe a Susane por WhatsApp (+351 966 697 738).",
         "job": "Guía turística local certificada en Lisboa",
@@ -122,7 +122,7 @@ T = {
         "q_start": "Dove inizia il tour?",
         "a_start": "Il ritiro e il ritorno al tuo hotel o alloggio a Lisbona sono gratuiti. Se preferisci, il punto d'incontro è vicino all'Hard Rock Café, nel centro di Lisbona.",
         "q_kids": "È adatto a bambini e persone con mobilità ridotta?",
-        "a_kids": "Sì. Il tour è adatto a tutte le età: il tuk-tuk sale le colline di Lisbona al posto tuo, quindi si cammina pochissimo. Essendo privato, ritmo e tappe si adattano al gruppo.",
+        "a_kids": "Il tuk-tuk sale le colline di Lisbona al posto tuo, quindi si cammina pochissimo, e ritmo e tappe si adattano al gruppo. Se viaggi con bambini piccoli o con qualcuno che usa la sedia a rotelle o ha difficoltà con i gradini, scrivi a Susane su WhatsApp (+351 966 697 738) prima di prenotare, per confermare se il tour è adatto.",
         "q_cancel": "Posso cancellare o cambiare data?",
         "a_cancel": "Sì. La cancellazione è gratuita fino a 48 ore prima del tour. Per cambiare data, scrivi a Susane su WhatsApp (+351 966 697 738).",
         "job": "Guida turistica locale certificata a Lisbona",
@@ -146,12 +146,45 @@ T = {
         "q_start": "Où commence la balade ?",
         "a_start": "La prise en charge et le retour à votre hôtel ou logement à Lisbonne sont gratuits. Si vous préférez, le point de rendez-vous est près du Hard Rock Café, au centre de Lisbonne.",
         "q_kids": "Est-ce adapté aux enfants et aux personnes à mobilité réduite ?",
-        "a_kids": "Oui. La balade convient à tous les âges : le tuk-tuk gravit les collines de Lisbonne pour vous, on marche donc très peu. Comme elle est privée, le rythme et les arrêts s'adaptent au groupe.",
+        "a_kids": "Le tuk-tuk gravit les collines de Lisbonne pour vous, on marche donc très peu, et le rythme et les arrêts s'adaptent au groupe. Si vous voyagez avec de jeunes enfants, ou avec une personne en fauteuil roulant ou qui a du mal à monter des marches, écrivez à Susane sur WhatsApp (+351 966 697 738) avant de réserver, pour confirmer que la balade convient.",
         "q_cancel": "Puis-je annuler ou changer de date ?",
         "a_cancel": "Oui. L'annulation est gratuite jusqu'à 48 heures avant la balade. Pour changer de date, écrivez à Susane sur WhatsApp (+351 966 697 738).",
         "job": "Guide touristique locale certifiée à Lisbonne",
     },
 }
+
+# Artigos do blog ligados em cada tour. O blog so existe em PT e EN.
+BLOG = {
+    "pt": {
+        "label": "Para ler antes de vir:",
+        "price": ("precos-tuk-tuk-lisboa.html", "quanto custa um tuk-tuk em Lisboa"),
+        "belem": ("o-que-ver-em-belem-um-dia.html", "o que ver em Belém num só dia"),
+        "views": ("melhores-miradouros-lisboa.html", "os 10 melhores miradouros"),
+        "alfama": ("guia-alfama-lisboa.html", "guia de Alfama"),
+        "season": ("melhor-epoca-visitar-lisboa.html", "a melhor época para visitar Lisboa"),
+    },
+    "en": {
+        "label": "Read before you go:",
+        "price": ("lisbon-tuk-tuk-prices.html", "how much a tuk-tuk tour in Lisbon costs"),
+        "belem": ("what-to-see-in-belem-lisbon.html", "what to see in Belém in one day"),
+        "views": ("best-viewpoints-lisbon.html", "the 10 best viewpoints"),
+        "alfama": ("alfama-lisbon-guide.html", "our Alfama guide"),
+        "season": ("best-time-to-visit-lisbon.html", "the best time to visit Lisbon"),
+    },
+}
+BLOG_FOR = {
+    "belem": "belem", "miradouros": "views", "centro-historico": "alfama", "lisboa-autentica": "alfama",
+    "half-day": "belem", "full-lisboa": "season", "a-la-carte": "season",
+}
+
+
+def blog_line(lang, slug):
+    if lang not in BLOG:
+        return ""
+    b = BLOG[lang]
+    links = " · ".join(f'<a href="../blog/{b[k][0]}" style="text-decoration:underline;text-underline-offset:3px">{b[k][1]}</a>' for k in (BLOG_FOR[slug], "price"))
+    return f'\n                <p class="td-geo-text td-geo-links" style="margin-top:1rem">{b["label"]} {links}</p>'
+
 
 INLANG = {"pt": "pt-PT", "en": "en", "es": "es", "it": "it", "fr": "fr"}
 
@@ -226,7 +259,7 @@ def enrich_tour(lang, slug):
             <section class="td-geo-summary" aria-labelledby="td-geo-summary-title">
                 <h2 id="td-geo-summary-title" class="td-geo-title">{t["summary_title"]}</h2>
                 <p class="td-geo-text">{summary}</p>
-                <dl class="td-geo-facts">{facts_rows}</dl>
+                <dl class="td-geo-facts">{facts_rows}</dl>{blog_line(lang, slug)}
             </section>
             <details class="td-accordion td-faq" open>
                 <summary>{t["faq_title"]} {chevron}</summary>
@@ -276,7 +309,7 @@ def enrich_tour(lang, slug):
         "url": url,
         "image": image,
         "inLanguage": INLANG[lang],
-        "touristType": ["Sightseeing", "Cultural tourism", "Families", "Couples"],
+        "touristType": ["Sightseeing", "Cultural tourism", "Couples"],
         "provider": agency,
         "offers": offers,
     }

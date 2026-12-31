@@ -46,7 +46,7 @@ C = {
         "facts": [("Recolha", "Terminal de cruzeiros, grátis"), ("Duração", "1h a 5h, à medida da escala"), ("Preço", "€120–€360 por grupo"), ("Grupo", "Até 5 pessoas por tuk-tuk"), ("Línguas", "PT · EN · ES · IT · FR"), ("Cancelamento", "Grátis até 48h antes")],
         "why_title": "Porque é que funciona numa escala",
         "why": [
-            ("Sem perder tempo", "O terminal fica ao lado de Alfama: em minutos está no bairro mais antigo de Lisboa, sem filas de táxi nem transportes."),
+            ("Sem perder tempo", "Se o navio atracar em Santa Apolónia ou no Jardim do Tabaco, Alfama fica mesmo ao lado. Se atracar noutro cais, combine o ponto de encontro com a Susane pelo WhatsApp."),
             ("Privado", "Só o seu grupo no tuk-tuk. As paragens e o ritmo adaptam-se a si — e à hora do navio."),
             ("De volta a tempo", "A Susane conhece bem a cidade e planeia o percurso para o deixar no terminal antes da hora de embarque."),
         ],
@@ -86,7 +86,7 @@ C = {
         "facts": [("Pickup", "Cruise terminal, free"), ("Duration", "1 to 5 hours, to fit your port call"), ("Price", "€120–€360 per group"), ("Group", "Up to 5 people per tuk-tuk"), ("Languages", "EN · PT · ES · IT · FR"), ("Cancellation", "Free up to 48h before")],
         "why_title": "Why it works on a port day",
         "why": [
-            ("No time wasted", "The cruise terminal sits right next to Alfama: within minutes you are in Lisbon's oldest neighbourhood, with no taxi queues or public transport."),
+            ("No time wasted", "If your ship docks at Santa Apolónia or Jardim do Tabaco, Alfama is right next door. If it docks elsewhere, agree the meeting point with Susane on WhatsApp."),
             ("Private", "Only your group on board. Stops and pace adapt to you — and to your ship's schedule."),
             ("Back on time", "Susane knows the city inside out and plans the route to drop you at the terminal before all-aboard time."),
         ],
@@ -126,7 +126,7 @@ C = {
         "facts": [("Recogida", "Terminal de cruceros, gratis"), ("Duración", "1h a 5h, según la escala"), ("Precio", "120–360 € por grupo"), ("Grupo", "Hasta 5 personas por tuk-tuk"), ("Idiomas", "ES · PT · EN · IT · FR"), ("Cancelación", "Gratis hasta 48h antes")],
         "why_title": "Por qué funciona en una escala",
         "why": [
-            ("Sin perder tiempo", "La terminal está junto a Alfama: en minutos estás en el barrio más antiguo de Lisboa, sin colas de taxi ni transporte público."),
+            ("Sin perder tiempo", "Si tu barco atraca en Santa Apolónia o en Jardim do Tabaco, Alfama está justo al lado. Si atraca en otro muelle, acuerda el punto de encuentro con Susane por WhatsApp."),
             ("Privado", "Solo tu grupo en el tuk-tuk. Las paradas y el ritmo se adaptan a ti — y al horario del barco."),
             ("De vuelta a tiempo", "Susane conoce la ciudad a fondo y planifica la ruta para dejarte en la terminal antes de la hora de embarque."),
         ],
@@ -166,7 +166,7 @@ C = {
         "facts": [("Ritiro", "Terminal crociere, gratuito"), ("Durata", "Da 1 a 5 ore, in base allo scalo"), ("Prezzo", "120–360 € a gruppo"), ("Gruppo", "Fino a 5 persone per tuk-tuk"), ("Lingue", "IT · PT · EN · ES · FR"), ("Cancellazione", "Gratuita fino a 48h prima")],
         "why_title": "Perché funziona durante uno scalo",
         "why": [
-            ("Nessun tempo perso", "Il terminal è accanto all'Alfama: in pochi minuti sei nel quartiere più antico di Lisbona, senza code per il taxi né mezzi pubblici."),
+            ("Nessun tempo perso", "Se la nave attracca a Santa Apolónia o a Jardim do Tabaco, l'Alfama è proprio accanto. Se attracca altrove, concorda il punto d'incontro con Susane su WhatsApp."),
             ("Privato", "Solo il tuo gruppo sul tuk-tuk. Tappe e ritmo si adattano a te — e all'orario della nave."),
             ("Di ritorno in tempo", "Susane conosce la città a fondo e pianifica il percorso per riportarti al terminal prima dell'orario di imbarco."),
         ],
@@ -206,7 +206,7 @@ C = {
         "facts": [("Prise en charge", "Terminal de croisière, gratuite"), ("Durée", "1h à 5h, selon l'escale"), ("Prix", "120–360 € par groupe"), ("Groupe", "Jusqu'à 5 personnes par tuk-tuk"), ("Langues", "FR · PT · EN · ES · IT"), ("Annulation", "Gratuite jusqu'à 48h avant")],
         "why_title": "Pourquoi c'est idéal pendant une escale",
         "why": [
-            ("Pas de temps perdu", "Le terminal est à côté de l'Alfama : en quelques minutes vous êtes dans le plus vieux quartier de Lisbonne, sans file de taxis ni transports en commun."),
+            ("Pas de temps perdu", "Si votre navire accoste à Santa Apolónia ou à Jardim do Tabaco, l'Alfama est juste à côté. S'il accoste ailleurs, convenez du point de rendez-vous avec Susane sur WhatsApp."),
             ("Privée", "Seulement votre groupe à bord. Les arrêts et le rythme s'adaptent à vous — et à l'horaire du navire."),
             ("De retour à l'heure", "Susane connaît la ville par cœur et prévoit l'itinéraire pour vous déposer au terminal avant l'heure de retour à bord."),
         ],
