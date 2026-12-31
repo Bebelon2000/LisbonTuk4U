@@ -11,7 +11,7 @@ const TOUR_INCLUDED = [
     'Pick-up e entrega no hotel',
     'Guia certificada',
     'Tuk-tuk 100% elétrico e privativo',
-    'Comentários em PT · EN · ES · IT · FR · DE',
+    'Comentários em PT · EN · ES · IT · FR',
     'Cancelamento grátis até 48h antes',
 ];
 
@@ -447,11 +447,11 @@ const tourDurationLabel = (tour) => (tour.isALaCarte || !tour.durationHours) ? t
     : (tour.durationHours % 1 ? fmtHoursShort(tour.durationHours) : T.hours(tour.durationHours));
 
 // Línguas em que a Susane guia o tour, cada uma escrita na própria língua.
-// Pode ser diferente da língua do site (ex.: site em inglês, tour em alemão).
+// Pode ser diferente da língua do site (ex.: site em inglês, tour em francês).
 // Manter igual a TOUR_LANGS em supabase/functions/create-checkout-session.
 const TOUR_LANGUAGES = [
     ['en', 'English'], ['pt', 'Português'], ['es', 'Español'],
-    ['it', 'Italiano'], ['fr', 'Français'], ['de', 'Deutsch'],
+    ['it', 'Italiano'], ['fr', 'Français'],
 ];
 // Só aparece com o interruptor ligado em js/payments-config.js (tourLanguage).
 const tourLangEnabled = () => !!(window.LISBONTUK_PAYMENTS && window.LISBONTUK_PAYMENTS.tourLanguage);

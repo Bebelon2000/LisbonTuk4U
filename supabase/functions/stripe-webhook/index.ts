@@ -31,6 +31,7 @@ const esc = (v?: string) =>
   );
 
 // Nome (em português) da língua do tour escolhida no site.
+// O alemão já não se vende; fica aqui só para reservas antigas.
 const TOUR_LANG_NAMES: Record<string, string> = {
   pt: "Português", en: "Inglês", es: "Espanhol",
   it: "Italiano", fr: "Francês", de: "Alemão",

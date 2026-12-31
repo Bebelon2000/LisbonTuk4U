@@ -43,7 +43,7 @@ C = {
         "sub": "Desça do navio e a Susane está à sua espera",
         "summary_title": "Em resumo",
         "summary": "A LisbonTuk4U recolhe passageiros de cruzeiro <strong>no terminal de cruzeiros de Lisboa, sem custo</strong>, para um tour <strong>privado</strong> de tuk-tuk 100% elétrico com a Susane, guia certificada. Os tours vão de <strong>1 a 5 horas</strong> e custam <strong>de €120 a €360 por grupo</strong> (até 5 pessoas por tuk-tuk, não por pessoa). O roteiro é planeado à volta da hora a que tem de estar a bordo e termina de volta ao terminal.",
-        "facts": [("Recolha", "Terminal de cruzeiros, grátis"), ("Duração", "1h a 5h, à medida da escala"), ("Preço", "€120–€360 por grupo"), ("Grupo", "Até 5 pessoas por tuk-tuk"), ("Línguas", "PT · EN · ES · IT · FR · DE"), ("Cancelamento", "Grátis até 48h antes")],
+        "facts": [("Recolha", "Terminal de cruzeiros, grátis"), ("Duração", "1h a 5h, à medida da escala"), ("Preço", "€120–€360 por grupo"), ("Grupo", "Até 5 pessoas por tuk-tuk"), ("Línguas", "PT · EN · ES · IT · FR"), ("Cancelamento", "Grátis até 48h antes")],
         "why_title": "Porque é que funciona numa escala",
         "why": [
             ("Sem perder tempo", "O terminal fica ao lado de Alfama: em minutos está no bairro mais antigo de Lisboa, sem filas de táxi nem transportes."),
@@ -83,7 +83,7 @@ C = {
         "sub": "Step off the ship and Susane is waiting for you",
         "summary_title": "At a glance",
         "summary": "LisbonTuk4U picks up cruise passengers <strong>at the Lisbon cruise terminal, free of charge</strong>, for a <strong>private</strong> 100% electric tuk-tuk tour with Susane, a certified guide. Tours last <strong>1 to 5 hours</strong> and cost <strong>€120 to €360 per group</strong> (up to 5 people per tuk-tuk, not per person). The route is planned around your all-aboard time and ends back at the terminal.",
-        "facts": [("Pickup", "Cruise terminal, free"), ("Duration", "1 to 5 hours, to fit your port call"), ("Price", "€120–€360 per group"), ("Group", "Up to 5 people per tuk-tuk"), ("Languages", "EN · PT · ES · IT · FR · DE"), ("Cancellation", "Free up to 48h before")],
+        "facts": [("Pickup", "Cruise terminal, free"), ("Duration", "1 to 5 hours, to fit your port call"), ("Price", "€120–€360 per group"), ("Group", "Up to 5 people per tuk-tuk"), ("Languages", "EN · PT · ES · IT · FR"), ("Cancellation", "Free up to 48h before")],
         "why_title": "Why it works on a port day",
         "why": [
             ("No time wasted", "The cruise terminal sits right next to Alfama: within minutes you are in Lisbon's oldest neighbourhood, with no taxi queues or public transport."),
@@ -123,7 +123,7 @@ C = {
         "sub": "Bajas del barco y Susane te está esperando",
         "summary_title": "En resumen",
         "summary": "LisbonTuk4U recoge a los pasajeros de crucero <strong>en la terminal de cruceros de Lisboa, sin coste</strong>, para un tour <strong>privado</strong> en tuk-tuk 100% eléctrico con Susane, guía certificada. Los tours duran <strong>de 1 a 5 horas</strong> y cuestan <strong>de 120 € a 360 € por grupo</strong> (hasta 5 personas por tuk-tuk, no por persona). La ruta se planifica según la hora de embarque y termina de vuelta en la terminal.",
-        "facts": [("Recogida", "Terminal de cruceros, gratis"), ("Duración", "1h a 5h, según la escala"), ("Precio", "120–360 € por grupo"), ("Grupo", "Hasta 5 personas por tuk-tuk"), ("Idiomas", "ES · PT · EN · IT · FR · DE"), ("Cancelación", "Gratis hasta 48h antes")],
+        "facts": [("Recogida", "Terminal de cruceros, gratis"), ("Duración", "1h a 5h, según la escala"), ("Precio", "120–360 € por grupo"), ("Grupo", "Hasta 5 personas por tuk-tuk"), ("Idiomas", "ES · PT · EN · IT · FR"), ("Cancelación", "Gratis hasta 48h antes")],
         "why_title": "Por qué funciona en una escala",
         "why": [
             ("Sin perder tiempo", "La terminal está junto a Alfama: en minutos estás en el barrio más antiguo de Lisboa, sin colas de taxi ni transporte público."),
@@ -163,7 +163,7 @@ C = {
         "sub": "Scendi dalla nave e Susane ti sta aspettando",
         "summary_title": "In breve",
         "summary": "LisbonTuk4U ritira i passeggeri delle crociere <strong>al terminal crociere di Lisbona, senza costi</strong>, per un tour <strong>privato</strong> in tuk-tuk 100% elettrico con Susane, guida certificata. I tour durano <strong>da 1 a 5 ore</strong> e costano <strong>da 120 € a 360 € a gruppo</strong> (fino a 5 persone per tuk-tuk, non a persona). Il percorso è pianificato in base all'orario di imbarco e termina di nuovo al terminal.",
-        "facts": [("Ritiro", "Terminal crociere, gratuito"), ("Durata", "Da 1 a 5 ore, in base allo scalo"), ("Prezzo", "120–360 € a gruppo"), ("Gruppo", "Fino a 5 persone per tuk-tuk"), ("Lingue", "IT · PT · EN · ES · FR · DE"), ("Cancellazione", "Gratuita fino a 48h prima")],
+        "facts": [("Ritiro", "Terminal crociere, gratuito"), ("Durata", "Da 1 a 5 ore, in base allo scalo"), ("Prezzo", "120–360 € a gruppo"), ("Gruppo", "Fino a 5 persone per tuk-tuk"), ("Lingue", "IT · PT · EN · ES · FR"), ("Cancellazione", "Gratuita fino a 48h prima")],
         "why_title": "Perché funziona durante uno scalo",
         "why": [
             ("Nessun tempo perso", "Il terminal è accanto all'Alfama: in pochi minuti sei nel quartiere più antico di Lisbona, senza code per il taxi né mezzi pubblici."),
@@ -203,7 +203,7 @@ C = {
         "sub": "Descendez du navire, Susane vous attend",
         "summary_title": "En bref",
         "summary": "LisbonTuk4U prend en charge les passagers de croisière <strong>au terminal de croisière de Lisbonne, sans frais</strong>, pour une balade <strong>privée</strong> en tuk-tuk 100 % électrique avec Susane, guide certifiée. Les balades durent <strong>de 1 à 5 heures</strong> et coûtent <strong>de 120 € à 360 € par groupe</strong> (jusqu'à 5 personnes par tuk-tuk, pas par personne). L'itinéraire est organisé autour de l'heure de retour à bord et se termine au terminal.",
-        "facts": [("Prise en charge", "Terminal de croisière, gratuite"), ("Durée", "1h à 5h, selon l'escale"), ("Prix", "120–360 € par groupe"), ("Groupe", "Jusqu'à 5 personnes par tuk-tuk"), ("Langues", "FR · PT · EN · ES · IT · DE"), ("Annulation", "Gratuite jusqu'à 48h avant")],
+        "facts": [("Prise en charge", "Terminal de croisière, gratuite"), ("Durée", "1h à 5h, selon l'escale"), ("Prix", "120–360 € par groupe"), ("Groupe", "Jusqu'à 5 personnes par tuk-tuk"), ("Langues", "FR · PT · EN · ES · IT"), ("Annulation", "Gratuite jusqu'à 48h avant")],
         "why_title": "Pourquoi c'est idéal pendant une escale",
         "why": [
             ("Pas de temps perdu", "Le terminal est à côté de l'Alfama : en quelques minutes vous êtes dans le plus vieux quartier de Lisbonne, sans file de taxis ni transports en commun."),

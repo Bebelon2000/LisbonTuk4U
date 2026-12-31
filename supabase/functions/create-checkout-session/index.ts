@@ -40,7 +40,12 @@ Deno.serve(async (req: Request) => {
     // Língua em que a Susane faz o tour (pode ser diferente da do site).
     // Manter igual a TOUR_LANGUAGES em js/main.js. Browsers com o main.js
     // antigo em cache não a enviam: assume-se a língua do site.
-    const TOUR_LANGS = ["pt", "en", "es", "it", "fr", "de"];
+    const TOUR_LANGS = ["pt", "en", "es", "it", "fr"];
+    // Língua pedida mas não oferecida (ex.: "de" de um main.js antigo em cache):
+    // recusar antes do pagamento, em vez de vender o tour noutra língua sem avisar.
+    if (tourLanguage && !TOUR_LANGS.includes(String(tourLanguage))) {
+      throw new Error("Língua do tour não disponível.");
+    }
     const tourLang = TOUR_LANGS.includes(String(tourLanguage))
       ? String(tourLanguage)
       : locale;
